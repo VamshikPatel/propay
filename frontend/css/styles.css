@@ -1054,14 +1054,14 @@ button:hover .cta-arrow {
    ========================================================================== */
 .cp-gradient-band {
   padding: 104px 0 88px 0;
-  background: linear-gradient(180deg, #03050F 0%, #091358 34%, #1E32FF 72%, #E6EAFF 100%);
+  background: linear-gradient(180deg, #03050F 0%, #091358 32%, #1E32FF 68%, #EBF0FF 88%, #FFFFFF 100%);
   color: #FFFFFF;
   position: relative;
   overflow: hidden;
 }
 
 [data-theme="dark"] .cp-gradient-band {
-  background: linear-gradient(180deg, #03050F 0%, #0A1566 42%, #1B2EE6 82%, #11183A 100%);
+  background: linear-gradient(180deg, #03050F 0%, #0A1566 42%, #1B2EE6 78%, #11183A 100%);
 }
 
 .cp-gradient-hero {
@@ -1107,14 +1107,14 @@ button:hover .cta-arrow {
 .cp-pillar-num {
   font-family: var(--font-pixel);
   font-size: 24px;
-  color: rgba(255, 255, 255, 0.72);
+  color: #FFFFFF;
   margin-bottom: 12px;
   display: block;
 }
 
 .cp-pillar-rule {
   position: relative;
-  border-top: 1px dashed rgba(255, 255, 255, 0.45);
+  border-top: 1px dashed rgba(255, 255, 255, 0.72);
   padding-top: 18px;
   margin-bottom: 10px;
 }
@@ -1124,8 +1124,8 @@ button:hover .cta-arrow {
   position: absolute;
   top: -3.5px;
   left: 0;
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   background: #FFFFFF;
 }
 

@@ -1973,11 +1973,11 @@ ${this.escapeHtml(soc.ollama_dossier)}
     if (!tbody) return;
 
     const initialFeed = [
-      { id: 'TX-84021', channel: 'Mobile QR Scan', payee: 'amazon.pay@axisbank', sla: '19.4ms', ollama: 'Bypassed (Safe)', email: 'DISPATCHED', action: 'ALLOW', safe: true, threatType: 'clean', amount: '2,499', claimedMerchant: 'Amazon Pay India' },
-      { id: 'TX-84022', channel: 'FedNow Wire', payee: 'jpmorgan.corp@fednow', sla: '24.1ms', ollama: 'Bypassed (Safe)', email: 'DISPATCHED', action: 'ALLOW', safe: true, threatType: 'clean', amount: '50,000', claimedMerchant: 'JPMorgan Corporate Treasury' },
-      { id: 'TX-84023', channel: 'POS Terminal QR', payee: 'tampered_qr4@paytm', sla: '38.2ms', ollama: 'Ollama Flagged', email: 'ALERT SENT', action: 'BLOCK & WARN', safe: false, threatType: 'quishing', amount: '3,500', claimedMerchant: 'HDFC Official Merchant POS' },
-      { id: 'TX-84024', channel: 'SMS Link Ingress', payee: 'bit.ly/kyc-urgent-update', sla: '31.5ms', ollama: 'Ollama Intercept', email: 'ALERT SENT', action: 'INTERCEPTED', safe: false, threatType: 'smishing', amount: '4,999', claimedMerchant: 'Bank KYC Urgent Verification' },
-      { id: 'TX-84025', channel: 'Card Rails (SWIFT)', payee: 'apple.store@chase', sla: '17.8ms', ollama: 'Bypassed (Safe)', email: 'DISPATCHED', action: 'ALLOW', safe: true, threatType: 'clean', amount: '18,900', claimedMerchant: 'Apple Store Online' }
+      { id: 'TX-84021', channel: 'Mobile QR Scan', payee: 'amazon.pay@axisbank', sla: '0.4ms', ollama: 'Verified Safe', email: 'RECEIPT SENT', action: 'CLEARED', safe: true, threatType: 'clean', amount: '2,499', claimedMerchant: 'Amazon Pay India' },
+      { id: 'TX-84022', channel: 'Counter QR Scan', payee: 'ramesh.tea@axisbank', sla: '0.3ms', ollama: 'Verified Safe', email: 'RECEIPT SENT', action: 'CLEARED', safe: true, threatType: 'clean', amount: '30', claimedMerchant: 'Ramesh Tea Stall' },
+      { id: 'TX-84023', channel: 'Counter QR Scan', payee: 'tampered_qr4@paytm', sla: '0.6ms', ollama: 'Mismatch Caught', email: 'ALERT SENT', action: 'BLOCKED', safe: false, threatType: 'quishing', amount: '3,500', claimedMerchant: 'HDFC Official Merchant POS' },
+      { id: 'TX-84024', channel: 'SMS Payment Link', payee: 'bit.ly/kyc-urgent-update', sla: '0.5ms', ollama: 'Fake Link Caught', email: 'ALERT SENT', action: 'PAUSED', safe: false, threatType: 'smishing', amount: '4,999', claimedMerchant: 'Bank KYC Urgent Verification' },
+      { id: 'TX-84025', channel: 'Online Checkout', payee: 'apple.store@icici', sla: '0.4ms', ollama: 'Verified Safe', email: 'RECEIPT SENT', action: 'CLEARED', safe: true, threatType: 'clean', amount: '18,900', claimedMerchant: 'Apple Store Online' }
     ].map(r => this.registerFeedRow(r));
 
     tbody.innerHTML = initialFeed.map(r => this.buildFeedRowHTML(r)).join('');
@@ -1986,17 +1986,17 @@ ${this.escapeHtml(soc.ollama_dossier)}
     setInterval(() => {
       this.txCounter++;
       const isRisk = Math.random() < 0.25;
-      const channels = ['Mobile QR Scan', 'POS Terminal QR', 'SMS Link Ingress', 'FedNow Wire', 'Card Rails'];
-      const payeesSafe = ['starbucks.in@hdfc', 'uber.payments@icici', 'netflix.sub@citi', 'grocery.pos@sbi'];
+      const channels = ['Mobile QR Scan', 'Counter QR Scan', 'SMS Payment Link', 'UPI Collect', 'Online Checkout'];
+      const payeesSafe = ['starbucks.in@hdfc', 'uber.payments@icici', 'netflix.sub@axisbank', 'grocery.pos@sbi'];
       const payeesRisk = ['scam_reward@paytm', 'bit.ly/cashback-claim-99', 'fake_qr_pump@upi'];
 
       const channel = channels[Math.floor(Math.random() * channels.length)];
       const payee = isRisk ? payeesRisk[Math.floor(Math.random() * payeesRisk.length)] : payeesSafe[Math.floor(Math.random() * payeesSafe.length)];
       const threatType = isRisk ? (payee.includes('bit.ly') ? 'smishing' : 'quishing') : 'clean';
-      const sla = `${(15 + Math.random() * 20).toFixed(1)}ms`;
-      const ollama = isRisk ? (threatType === 'smishing' ? 'Ollama Intercept' : 'Ollama Flagged') : 'Bypassed (Safe)';
-      const action = isRisk ? (threatType === 'smishing' ? 'INTERCEPTED' : 'BLOCK & WARN') : 'ALLOW';
-      const email = isRisk ? 'ALERT SENT' : 'DISPATCHED';
+      const sla = `${(0.2 + Math.random() * 0.6).toFixed(1)}ms`;
+      const ollama = isRisk ? (threatType === 'smishing' ? 'Fake Link Caught' : 'Mismatch Caught') : 'Verified Safe';
+      const action = isRisk ? (threatType === 'smishing' ? 'PAUSED' : 'BLOCKED') : 'CLEARED';
+      const email = isRisk ? 'ALERT SENT' : 'RECEIPT SENT';
 
       const row = this.registerFeedRow({
         id: `TX-${this.txCounter}`,
