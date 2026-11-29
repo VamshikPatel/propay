@@ -772,6 +772,11 @@ button:hover .cta-arrow {
   align-items: start;
 }
 
+.cp-disconnect-left {
+  position: sticky;
+  top: 112px;
+}
+
 .cp-section-display {
   font-family: var(--font-display);
   font-size: clamp(32px, 3.6vw, 48px);
@@ -784,47 +789,105 @@ button:hover .cta-arrow {
 .cp-disconnect-rows {
   display: flex;
   flex-direction: column;
+  position: relative;
+}
+
+.cp-disconnect-aura {
+  position: absolute;
+  left: -40px;
+  right: -20px;
+  top: 0;
+  height: 190px;
+  background: radial-gradient(ellipse 65% 75% at 32% 45%, rgba(30, 50, 255, 0.16) 0%, rgba(30, 50, 255, 0.05) 48%, transparent 76%);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+}
+
+[data-theme="dark"] .cp-disconnect-aura {
+  background: radial-gradient(ellipse 65% 75% at 32% 45%, rgba(59, 83, 255, 0.28) 0%, rgba(59, 83, 255, 0.09) 48%, transparent 76%);
 }
 
 .cp-disconnect-item {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 88px 1fr;
   gap: 28px;
-  padding: 26px 0;
+  padding: 26px 14px;
   border-bottom: 1px dashed var(--border-subtle);
   align-items: start;
+  transition: background 320ms ease, border-color 320ms ease;
 }
 
-.cp-disconnect-item:first-child {
-  padding-top: 0;
+.cp-disconnect-item:first-of-type {
+  padding-top: 18px;
 }
 
 .cp-disconnect-item:last-child {
   border-bottom: none;
-  padding-bottom: 0;
+  padding-bottom: 18px;
+}
+
+.cp-disconnect-item.is-focused,
+.cp-disconnect-item:hover {
+  background: linear-gradient(180deg, rgba(30, 50, 255, 0.065) 0%, rgba(30, 50, 255, 0.015) 65%, transparent 100%);
 }
 
 .cp-arrow-tile {
+  position: relative;
+  overflow: hidden;
   width: 88px;
   height: 88px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 26px;
-  border: 1px dashed rgba(30, 50, 255, 0.4);
+  border: 1px dashed rgba(30, 50, 255, 0.45);
   color: var(--cobalt);
   background: var(--bg-card);
-  transition: transform var(--transition-fast), background var(--transition-fast);
+  transition: border-color 280ms ease, color 240ms ease, box-shadow 320ms ease;
 }
 
+.cp-arrow-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, #1E32FF 0%, #2B42FF 65%, #1628E6 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 0;
+}
+
+.cp-arrow-tile svg {
+  width: 28px;
+  height: 28px;
+  position: relative;
+  z-index: 1;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cp-disconnect-item.is-lit .cp-arrow-tile,
+.cp-disconnect-item.is-hover-lit .cp-arrow-tile,
+.cp-disconnect-item:hover .cp-arrow-tile,
 .cp-arrow-tile.solid {
-  background: var(--cobalt);
+  border-style: solid;
   border-color: var(--cobalt);
   color: #FFFFFF;
+  box-shadow: 0 12px 28px -10px rgba(30, 50, 255, 0.45);
 }
 
-.cp-disconnect-item:hover .cp-arrow-tile {
-  transform: translateX(3px);
+.cp-disconnect-item.is-lit .cp-arrow-tile::before,
+.cp-disconnect-item.is-hover-lit .cp-arrow-tile::before,
+.cp-disconnect-item:hover .cp-arrow-tile::before,
+.cp-arrow-tile.solid::before {
+  transform: scaleX(1);
+}
+
+.cp-disconnect-item.is-lit .cp-arrow-tile svg,
+.cp-disconnect-item.is-hover-lit .cp-arrow-tile svg,
+.cp-disconnect-item:hover .cp-arrow-tile svg {
+  transform: translateX(4px);
 }
 
 .cp-disconnect-title {
@@ -2538,7 +2601,8 @@ button:hover .cta-arrow {
   .cp-hero-reticle-v,
   .cp-hero-reticle-cross,
   .crosshair-plus::after { display: none; }
-  .cp-timeline-left { position: static; }
+  .cp-timeline-left,
+  .cp-disconnect-left { position: static; }
   .cp-accordion-body { padding: 0 12px 24px 12px; }
   .cp-footer-grid { grid-template-columns: 1fr 1fr; }
 }

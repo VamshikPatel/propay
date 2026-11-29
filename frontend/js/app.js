@@ -68,6 +68,7 @@ class ProPayApp {
     this.startFeedTicker();
     this.bindEvents();
     this.initScrollSpy();
+    this.initDisconnectSmear();
     this.startHeroBracketTicker();
     this.checkBackendHealth();
     this.checkSmtpStatus();
@@ -622,12 +623,73 @@ class ProPayApp {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           this.updateActiveNavFromScroll();
+          this.updateDisconnectSmearOnScroll();
           ticking = false;
         });
         ticking = true;
       }
     }, { passive: true });
     this.updateActiveNavFromScroll();
+  }
+
+  initDisconnectSmear() {
+    const rowsWrap = document.getElementById('cp-disconnect-rows');
+    if (!rowsWrap) return;
+    const items = Array.from(rowsWrap.querySelectorAll('.cp-disconnect-item'));
+    if (!items.length) return;
+
+    this.disconnectHoveredIdx = null;
+
+    items.forEach((item, idx) => {
+      item.addEventListener('mouseenter', () => {
+        this.disconnectHoveredIdx = idx;
+        items.forEach((el, i) => {
+          el.classList.toggle('is-hover-lit', i <= idx);
+          el.classList.toggle('is-focused', i === idx);
+        });
+        this.positionDisconnectAura(item);
+      });
+    });
+
+    rowsWrap.addEventListener('mouseleave', () => {
+      this.disconnectHoveredIdx = null;
+      items.forEach(el => el.classList.remove('is-hover-lit'));
+      this.updateDisconnectSmearOnScroll();
+    });
+
+    this.updateDisconnectSmearOnScroll();
+  }
+
+  positionDisconnectAura(targetItem) {
+    const aura = document.getElementById('cp-disconnect-aura');
+    if (!aura || !targetItem) return;
+    const offsetY = Math.max(0, targetItem.offsetTop - 22);
+    aura.style.transform = `translateY(${offsetY}px)`;
+    aura.style.opacity = '1';
+  }
+
+  updateDisconnectSmearOnScroll() {
+    if (this.disconnectHoveredIdx !== null && this.disconnectHoveredIdx !== undefined) return;
+    const rowsWrap = document.getElementById('cp-disconnect-rows');
+    if (!rowsWrap) return;
+    const items = Array.from(rowsWrap.querySelectorAll('.cp-disconnect-item'));
+    if (!items.length) return;
+
+    const triggerY = window.innerHeight * 0.62;
+    let lastLitIdx = 0;
+
+    items.forEach((item, idx) => {
+      const rect = item.getBoundingClientRect();
+      const shouldLight = idx === 0 || rect.top <= triggerY;
+      item.classList.toggle('is-lit', shouldLight);
+      if (shouldLight) lastLitIdx = idx;
+    });
+
+    items.forEach((item, idx) => {
+      item.classList.toggle('is-focused', idx === lastLitIdx);
+    });
+
+    this.positionDisconnectAura(items[lastLitIdx]);
   }
 
   updateActiveNavFromScroll() {

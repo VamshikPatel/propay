@@ -6,7 +6,7 @@
   <title>ProPay — Real-Time Banking Fraud &amp; Quishing Defense</title>
   <link rel="icon" type="image/svg+xml" href="images/propay-logo.svg?v=2" />
   <link rel="icon" type="image/png" href="images/propay-logo-64.png?v=2" />
-  <link rel="stylesheet" href="css/styles.css?v=11.0" />
+  <link rel="stylesheet" href="css/styles.css?v=12.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -155,7 +155,7 @@
 
       <div class="grid-container">
         <div class="cp-disconnect-split">
-          <div>
+          <div class="cp-disconnect-left">
             <h2 class="cp-section-display">
               The<br/>
               Payment<br/>
@@ -163,9 +163,16 @@
             </h2>
           </div>
 
-          <div class="cp-disconnect-rows">
-            <div class="cp-disconnect-item">
-              <div class="cp-arrow-tile solid" aria-hidden="true">→</div>
+          <div class="cp-disconnect-rows" id="cp-disconnect-rows">
+            <div class="cp-disconnect-aura" id="cp-disconnect-aura" aria-hidden="true"></div>
+
+            <div class="cp-disconnect-item is-lit" data-step="0">
+              <div class="cp-arrow-tile" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter">
+                  <line x1="4" y1="14" x2="23" y2="14"/>
+                  <polyline points="17 8 23 14 17 20"/>
+                </svg>
+              </div>
               <div>
                 <h3 class="cp-disconnect-title">The sticker swap blindspot</h3>
                 <p class="cp-disconnect-desc">
@@ -174,8 +181,13 @@
               </div>
             </div>
 
-            <div class="cp-disconnect-item">
-              <div class="cp-arrow-tile" aria-hidden="true">→</div>
+            <div class="cp-disconnect-item" data-step="1">
+              <div class="cp-arrow-tile" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter">
+                  <line x1="4" y1="14" x2="23" y2="14"/>
+                  <polyline points="17 8 23 14 17 20"/>
+                </svg>
+              </div>
               <div>
                 <h3 class="cp-disconnect-title">Irreversible 1-second rails</h3>
                 <p class="cp-disconnect-desc">
@@ -184,8 +196,13 @@
               </div>
             </div>
 
-            <div class="cp-disconnect-item">
-              <div class="cp-arrow-tile" aria-hidden="true">→</div>
+            <div class="cp-disconnect-item" data-step="2">
+              <div class="cp-arrow-tile" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter">
+                  <line x1="4" y1="14" x2="23" y2="14"/>
+                  <polyline points="17 8 23 14 17 20"/>
+                </svg>
+              </div>
               <div>
                 <h3 class="cp-disconnect-title">Post-fraud bank delays</h3>
                 <p class="cp-disconnect-desc">
@@ -960,6 +977,6 @@
   <div class="toast-shelf" id="toast-shelf"></div>
 
   <!-- Script -->
-  <script src="js/app.js?v=11.0"></script>
+  <script src="js/app.js?v=12.0"></script>
 </body>
 </html>
