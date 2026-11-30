@@ -69,6 +69,7 @@ class ProPayApp {
     this.bindEvents();
     this.initScrollSpy();
     this.initDisconnectSmear();
+    this.initCursorCoordinates();
     this.startHeroBracketTicker();
     this.checkBackendHealth();
     this.checkSmtpStatus();
@@ -690,6 +691,66 @@ class ProPayApp {
     });
 
     this.positionDisconnectAura(items[lastLitIdx]);
+  }
+
+  initCursorCoordinates() {
+    const reticle = document.getElementById('cp-cursor-reticle');
+    const lineV = document.getElementById('cp-cursor-line-v');
+    const lineH = document.getElementById('cp-cursor-line-h');
+    const cross = document.getElementById('cp-cursor-cross');
+    if (!reticle || !lineV || !lineH || !cross) return;
+
+    if (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+      return;
+    }
+
+    let targetX = Math.round(window.innerWidth * 0.32);
+    let targetY = Math.round(window.innerHeight * 0.27);
+    let currentX = targetX;
+    let currentY = targetY;
+    let rafId = null;
+
+    const applyTransforms = (x, y) => {
+      lineV.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+      lineH.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+      cross.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    };
+
+    const tick = () => {
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
+      currentX += dx * 0.35;
+      currentY += dy * 0.35;
+      applyTransforms(currentX, currentY);
+
+      if (Math.abs(dx) > 0.2 || Math.abs(dy) > 0.2) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        currentX = targetX;
+        currentY = targetY;
+        applyTransforms(currentX, currentY);
+        rafId = null;
+      }
+    };
+
+    applyTransforms(currentX, currentY);
+
+    window.addEventListener('mousemove', (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      reticle.style.opacity = document.querySelector('.modal-backdrop.active') ? '0' : '1';
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', () => {
+      reticle.style.opacity = '0';
+    });
+
+    document.addEventListener('mouseenter', () => {
+      reticle.style.opacity = document.querySelector('.modal-backdrop.active') ? '0' : '1';
+    });
   }
 
   updateActiveNavFromScroll() {

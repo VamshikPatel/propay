@@ -637,40 +637,69 @@ button:hover .cta-arrow {
   background: radial-gradient(circle, rgba(59, 83, 255, 0.34) 0%, rgba(59, 83, 255, 0.12) 42%, transparent 74%);
 }
 
-/* Vertical & Horizontal Structural Reticle Hairlines */
-.cp-hero-reticle-v {
-  position: absolute;
+/* Live Viewport Coordinate Crosshair (Mouse-Tracking CAD Hairlines) */
+.cp-cursor-reticle {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  overflow: hidden;
+  transition: opacity 220ms ease;
+}
+
+.cp-cursor-line-v {
+  position: fixed;
   top: 0;
   bottom: 0;
-  left: 62%;
+  left: 0;
   width: 1px;
-  background: var(--border-hairline);
-  pointer-events: none;
-  z-index: 0;
+  background: rgba(15, 23, 42, 0.11);
+  will-change: transform;
 }
 
-.cp-hero-reticle-h {
-  position: absolute;
+.cp-cursor-line-h {
+  position: fixed;
   left: 0;
   right: 0;
-  top: 56%;
+  top: 0;
   height: 1px;
-  background: var(--border-hairline);
-  pointer-events: none;
-  z-index: 0;
+  background: rgba(15, 23, 42, 0.11);
+  will-change: transform;
 }
 
-.cp-hero-reticle-cross {
-  position: absolute;
-  left: 62%;
-  top: 56%;
-  transform: translate(-50%, -50%);
-  font-family: var(--font-mono);
-  font-size: 16px;
-  font-weight: 600;
+[data-theme="dark"] .cp-cursor-line-v,
+[data-theme="dark"] .cp-cursor-line-h {
+  background: rgba(147, 164, 255, 0.14);
+}
+
+.cp-cursor-cross {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
   color: var(--cobalt);
-  z-index: 1;
-  pointer-events: none;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.85));
+  will-change: transform;
+}
+
+[data-theme="dark"] .cp-cursor-cross {
+  color: #7D95FF;
+  filter: drop-shadow(0 0 3px rgba(7, 10, 19, 0.9));
+}
+
+.cp-cursor-cross svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cp-cursor-reticle {
+    display: none;
+  }
 }
 
 .cp-hero-grid {
@@ -2598,8 +2627,6 @@ button:hover .cta-arrow {
     grid-template-columns: 1fr;
   }
   .cp-hero-callout { justify-self: start; }
-  .cp-hero-reticle-v,
-  .cp-hero-reticle-cross,
   .crosshair-plus::after { display: none; }
   .cp-timeline-left,
   .cp-disconnect-left { position: static; }

@@ -6,12 +6,24 @@
   <title>ProPay — Real-Time Banking Fraud &amp; Quishing Defense</title>
   <link rel="icon" type="image/svg+xml" href="images/propay-logo.svg?v=2" />
   <link rel="icon" type="image/png" href="images/propay-logo-64.png?v=2" />
-  <link rel="stylesheet" href="css/styles.css?v=13.0" />
+  <link rel="stylesheet" href="css/styles.css?v=14.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="dodo-hero-canvas">
+
+  <!-- Live Viewport Coordinate Crosshair -->
+  <div class="cp-cursor-reticle" id="cp-cursor-reticle" aria-hidden="true">
+    <div class="cp-cursor-line-v" id="cp-cursor-line-v"></div>
+    <div class="cp-cursor-line-h" id="cp-cursor-line-h"></div>
+    <div class="cp-cursor-cross" id="cp-cursor-cross">
+      <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="7" y1="1.5" x2="7" y2="12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+        <line x1="1.5" y1="7" x2="12.5" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+      </svg>
+    </div>
+  </div>
 
   <!-- ====================================================================
        ARCHITECTURAL SWISS-GRID HEADER
@@ -105,9 +117,6 @@
          ==================================================================== -->
     <section class="cp-hero-section" id="section-hero">
       <div class="cp-hero-aura" aria-hidden="true"></div>
-      <div class="cp-hero-reticle-v" aria-hidden="true"></div>
-      <div class="cp-hero-reticle-h" aria-hidden="true"></div>
-      <div class="cp-hero-reticle-cross" aria-hidden="true">+</div>
 
       <div class="grid-container" style="width:100%;">
         <div class="cp-hero-grid">
@@ -977,6 +986,6 @@
   <div class="toast-shelf" id="toast-shelf"></div>
 
   <!-- Script -->
-  <script src="js/app.js?v=13.0"></script>
+  <script src="js/app.js?v=14.0"></script>
 </body>
 </html>
