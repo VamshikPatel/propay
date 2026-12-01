@@ -6,7 +6,7 @@
   <title>ProPay — Real-Time Banking Fraud &amp; Quishing Defense</title>
   <link rel="icon" type="image/svg+xml" href="images/propay-logo.svg?v=2" />
   <link rel="icon" type="image/png" href="images/propay-logo-64.png?v=2" />
-  <link rel="stylesheet" href="css/styles.css?v=17.0" />
+  <link rel="stylesheet" href="css/styles.css?v=18.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -113,29 +113,36 @@
   <main class="main-body">
 
     <!-- ====================================================================
-         SECTION 1: HERO (Swiss-Grid Sky + Alpine Engraved Ridge)
+         SECTION 1: HERO (Full-Width Cobalt Woodcut Mountain Banner + Split)
          ==================================================================== -->
     <section class="cp-hero-section" id="section-hero">
-      <div class="cp-hero-grid-rails" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-      </div>
-      <div class="cp-hero-mountains-wrap" id="cp-hero-mountains" aria-hidden="true">
-        <img src="images/hero-mountains.webp" alt="" class="cp-hero-mountains-img" />
-      </div>
-      <div class="cp-hero-readability-veil" aria-hidden="true"></div>
-
       <div class="grid-container" style="width:100%;">
+        <!-- Full-Width Edge-to-Edge Cobalt Mountain Showcase -->
+        <div class="cp-hero-banner-frame">
+          <div class="cp-hero-mountains-wrap" id="cp-hero-mountains" aria-hidden="true">
+            <img src="images/hero-mountains.webp" alt="ProPay Cobalt Mountain Horizon" class="cp-hero-mountains-img" />
+          </div>
+        </div>
+
+        <!-- Editorial 2-Column Hero Split Below Banner -->
         <div class="cp-hero-grid">
           <div>
             <span class="cp-hero-eyebrow">[PROPAY · PRE-PIN QUISHING &amp; PAYMENT SHIELD]</span>
-            <h1 class="hero-headline">
+            <h1 class="hero-headline" style="margin-bottom:0;">
               Your payments.<br/>
               Our protection.<br/>
               Zero anxiety.
             </h1>
+          </div>
+
+          <div class="cp-hero-right-stack">
             <p class="hero-subtitle">
               We catch fake QR stickers, spoofed merchant handles, and phishing SMS links in real time — freezing risky UPI transfers before you enter your PIN.
             </p>
+            <div class="cp-hero-callout">
+              <div>Stopping fraud in <span class="cp-bracket-highlight">[<span id="hero-rotating-vector">Quishing</span>]</span></div>
+              <div style="color:var(--text-muted);">We verify the entire intent before debit.</div>
+            </div>
             <div class="hero-cta-pair">
               <button type="button" class="btn-cobalt-solid" onclick="window.proPayApp.scrollTo('section-simulator')">
                 <span>Try Phone Simulator</span>
@@ -146,11 +153,6 @@
                 <span class="cta-arrow">↗</span>
               </button>
             </div>
-          </div>
-
-          <div class="cp-hero-callout">
-            <div>Stopping fraud in <span class="cp-bracket-highlight">[<span id="hero-rotating-vector">Quishing</span>]</span></div>
-            <div style="color:var(--text-muted);">We verify the entire intent before debit.</div>
           </div>
         </div>
       </div>
@@ -992,6 +994,6 @@
   <div class="toast-shelf" id="toast-shelf"></div>
 
   <!-- Script -->
-  <script src="js/app.js?v=17.0"></script>
+  <script src="js/app.js?v=18.0"></script>
 </body>
 </html>

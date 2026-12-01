@@ -610,58 +610,30 @@ button:hover .cta-arrow {
    ========================================================================== */
 .cp-hero-section {
   position: relative;
-  min-height: calc(100vh - 82px);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 56px 0 clamp(250px, 37vh, 390px) 0;
-  background: linear-gradient(180deg, #FAFAF8 0%, #FFFFFF 65%);
+  padding: 28px 0 56px 0;
+  background: var(--bg-page);
   overflow: hidden;
   border-bottom: 1px solid var(--border-hairline);
 }
 
-[data-theme="dark"] .cp-hero-section {
-  background: linear-gradient(180deg, #070A13 0%, #090D18 100%);
+/* Full-Width Cobalt Mountain Banner (Growcode Proportions) */
+.cp-hero-banner-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 975 / 364;
+  max-height: 465px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(30, 50, 255, 0.22);
+  box-shadow: var(--shadow-card);
+  background: #08278C;
 }
 
-/* QED-Style Dashed Architectural Sky Grid Rails */
-.cp-hero-grid-rails {
-  position: absolute;
-  inset: 0;
-  max-width: 1320px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.cp-hero-grid-rails span {
-  border-left: 1px dashed rgba(15, 23, 42, 0.14);
-  height: 100%;
-}
-
-.cp-hero-grid-rails span:last-child {
-  border-right: 1px dashed rgba(15, 23, 42, 0.14);
-}
-
-[data-theme="dark"] .cp-hero-grid-rails span,
-[data-theme="dark"] .cp-hero-grid-rails span:last-child {
-  border-color: rgba(147, 164, 255, 0.15);
-}
-
-/* Engraved Mountain Range Panorama Along Lower Hero Horizon (Uncropped Peaks) */
 .cp-hero-mountains-wrap {
   position: absolute;
-  left: -12px;
-  right: -12px;
-  bottom: -2px;
-  z-index: 1;
+  inset: -10px;
   pointer-events: none;
   user-select: none;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
   transform: translate3d(var(--hero-px, 0px), var(--hero-py, 0px), 0);
   transition: transform 240ms ease-out;
   will-change: transform;
@@ -669,31 +641,19 @@ button:hover .cta-arrow {
 
 .cp-hero-mountains-img {
   width: 100%;
-  max-width: 1680px;
-  height: auto;
-  max-height: 60vh;
-  object-fit: contain;
-  object-position: bottom center;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
   display: block;
-  opacity: 0.92;
+}
+
+[data-theme="dark"] .cp-hero-banner-frame {
+  border-color: rgba(147, 164, 255, 0.28);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
 }
 
 [data-theme="dark"] .cp-hero-mountains-img {
-  filter: invert(0.92) hue-rotate(195deg) contrast(1.06);
-  opacity: 0.46;
-}
-
-/* Subtle Upper-Left Readability Veil (Protects Text on Compact Viewports) */
-.cp-hero-readability-veil {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: radial-gradient(ellipse 58% 54% at 24% 34%, rgba(250, 250, 248, 0.92) 0%, rgba(250, 250, 248, 0.65) 55%, transparent 100%);
-}
-
-[data-theme="dark"] .cp-hero-readability-veil {
-  background: radial-gradient(ellipse 58% 54% at 24% 34%, rgba(7, 10, 19, 0.92) 0%, rgba(7, 10, 19, 0.6) 55%, transparent 100%);
+  filter: brightness(0.9) contrast(1.06);
 }
 
 /* Live Viewport Coordinate Crosshair (Mouse-Tracking CAD Hairlines) */
@@ -764,10 +724,18 @@ button:hover .cta-arrow {
 .cp-hero-grid {
   position: relative;
   z-index: 2;
+  margin-top: 34px;
   display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: 40px;
-  align-items: end;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.cp-hero-right-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
 }
 
 .cp-hero-eyebrow {
@@ -777,7 +745,7 @@ button:hover .cta-arrow {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--cobalt);
-  margin-bottom: 18px;
+  margin-bottom: 14px;
   display: inline-block;
 }
 
@@ -787,9 +755,9 @@ button:hover .cta-arrow {
 
 .hero-headline {
   font-family: var(--font-display);
-  font-size: clamp(42px, 5.4vw, 68px);
+  font-size: clamp(38px, 4.8vw, 60px);
   font-weight: 600;
-  line-height: 1.03;
+  line-height: 1.04;
   letter-spacing: -0.04em;
   color: var(--text-main);
   margin-bottom: 22px;
@@ -797,11 +765,11 @@ button:hover .cta-arrow {
 
 .hero-subtitle {
   font-family: var(--font-mono);
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--text-muted);
   line-height: 1.65;
-  max-width: 540px;
-  margin-bottom: 28px;
+  max-width: 520px;
+  margin-bottom: 0;
 }
 
 .hero-cta-pair {
@@ -811,21 +779,18 @@ button:hover .cta-arrow {
   flex-wrap: wrap;
 }
 
-/* Bottom-Right Bracket Ticker Callout (Frosted over Halftone Stones) */
+/* Bracket Ticker Callout */
 .cp-hero-callout {
-  justify-self: end;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  justify-self: start;
+  width: 100%;
+  background: var(--bg-subtle);
   border: 1px solid var(--border-subtle);
   border-left: 3px solid var(--cobalt);
-  padding: 12px 16px;
+  padding: 10px 14px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
-  line-height: 1.55;
+  font-size: 12px;
+  line-height: 1.5;
   color: var(--text-main);
-  max-width: 320px;
-  box-shadow: var(--shadow-soft);
 }
 
 [data-theme="dark"] .cp-hero-callout {
@@ -2708,7 +2673,9 @@ button:hover .cta-arrow {
   .explainer-key-metrics {
     grid-template-columns: 1fr;
   }
-  .cp-hero-section { padding: 40px 0 210px 0; }
+  .cp-hero-section { padding: 20px 0 40px 0; }
+  .cp-hero-banner-frame { aspect-ratio: 16 / 9; border-radius: 8px; }
+  .cp-hero-grid { margin-top: 22px; gap: 22px; }
   .cp-disconnect-item {
     grid-template-columns: 1fr;
     gap: 14px;
