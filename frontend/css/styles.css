@@ -613,69 +613,87 @@ button:hover .cta-arrow {
   min-height: calc(100vh - 82px);
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 96px 0 56px 0;
+  justify-content: flex-start;
+  padding: 56px 0 clamp(250px, 37vh, 390px) 0;
+  background: linear-gradient(180deg, #FAFAF8 0%, #FFFFFF 65%);
   overflow: hidden;
   border-bottom: 1px solid var(--border-hairline);
 }
 
-/* Cobalt & Cream Parthenon Halftone Hero Canvas */
-.cp-hero-halftone-wrap {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
+[data-theme="dark"] .cp-hero-section {
+  background: linear-gradient(180deg, #070A13 0%, #090D18 100%);
 }
 
-.cp-hero-halftone-img {
+/* QED-Style Dashed Architectural Sky Grid Rails */
+.cp-hero-grid-rails {
   position: absolute;
-  inset: -14px;
-  background-image: url('../images/hero-halftone.jpg');
-  background-size: cover;
-  background-position: right center;
-  background-repeat: no-repeat;
-  opacity: 0.78;
-  transform: translate3d(var(--hero-px, 0px), var(--hero-py, 0px), 0) scale(1.02);
-  transition: transform 240ms ease-out, opacity 300ms ease, filter 300ms ease;
+  inset: 0;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cp-hero-grid-rails span {
+  border-left: 1px dashed rgba(15, 23, 42, 0.14);
+  height: 100%;
+}
+
+.cp-hero-grid-rails span:last-child {
+  border-right: 1px dashed rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="dark"] .cp-hero-grid-rails span,
+[data-theme="dark"] .cp-hero-grid-rails span:last-child {
+  border-color: rgba(147, 164, 255, 0.15);
+}
+
+/* Engraved Mountain Range Panorama Along Lower Hero Horizon (Uncropped Peaks) */
+.cp-hero-mountains-wrap {
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  bottom: -2px;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  transform: translate3d(var(--hero-px, 0px), var(--hero-py, 0px), 0);
+  transition: transform 240ms ease-out;
   will-change: transform;
 }
 
-.cp-hero-halftone-scrim {
+.cp-hero-mountains-img {
+  width: 100%;
+  max-width: 1680px;
+  height: auto;
+  max-height: 60vh;
+  object-fit: contain;
+  object-position: bottom center;
+  display: block;
+  opacity: 0.92;
+}
+
+[data-theme="dark"] .cp-hero-mountains-img {
+  filter: invert(0.92) hue-rotate(195deg) contrast(1.06);
+  opacity: 0.46;
+}
+
+/* Subtle Upper-Left Readability Veil (Protects Text on Compact Viewports) */
+.cp-hero-readability-veil {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(0deg, #FFFFFF 0%, rgba(255, 255, 255, 0.78) 12%, rgba(255, 255, 255, 0) 34%),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.76) 34%, rgba(255, 255, 255, 0.24) 64%, rgba(255, 255, 255, 0.03) 100%);
-}
-
-[data-theme="dark"] .cp-hero-halftone-img {
-  opacity: 0.44;
-  filter: contrast(1.14) saturate(1.18) brightness(0.76);
-}
-
-[data-theme="dark"] .cp-hero-halftone-scrim {
-  background:
-    linear-gradient(0deg, #070A13 0%, rgba(7, 10, 19, 0.82) 14%, rgba(7, 10, 19, 0) 38%),
-    linear-gradient(90deg, rgba(7, 10, 19, 0.96) 0%, rgba(7, 10, 19, 0.82) 36%, rgba(7, 10, 19, 0.34) 68%, rgba(7, 10, 19, 0.16) 100%);
-}
-
-/* Radial Cobalt Dot-Matrix Aura (Exact Center Glow) */
-.cp-hero-aura {
-  position: absolute;
-  top: 48%;
-  left: 44%;
-  transform: translate(-50%, -50%);
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(30, 50, 255, 0.16) 0%, rgba(30, 50, 255, 0.05) 38%, transparent 72%);
-  pointer-events: none;
   z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 58% 54% at 24% 34%, rgba(250, 250, 248, 0.92) 0%, rgba(250, 250, 248, 0.65) 55%, transparent 100%);
 }
 
-[data-theme="dark"] .cp-hero-aura {
-  background: radial-gradient(circle, rgba(59, 83, 255, 0.34) 0%, rgba(59, 83, 255, 0.12) 42%, transparent 74%);
+[data-theme="dark"] .cp-hero-readability-veil {
+  background: radial-gradient(ellipse 58% 54% at 24% 34%, rgba(7, 10, 19, 0.92) 0%, rgba(7, 10, 19, 0.6) 55%, transparent 100%);
 }
 
 /* Live Viewport Coordinate Crosshair (Mouse-Tracking CAD Hairlines) */
@@ -1777,145 +1795,106 @@ button:hover .cta-arrow {
 }
 
 /* ==========================================================================
-   SECTION 10: QED-INSPIRED ALPINE ENGRAVED DASHED-GRID FOOTER
+   SECTION 10: ELECTRIC COBALT FOOTER (Restored)
    ========================================================================== */
 .cp-footer {
-  position: relative;
-  background: #F9F9F7;
-  color: var(--text-main);
-  padding: 28px 0 0 0;
-  overflow: hidden;
-  border-top: 1px solid var(--border-hairline);
-}
-
-[data-theme="dark"] .cp-footer {
-  background: #070A13;
-}
-
-.cp-footer-top-rule {
-  width: 100%;
-  height: 1px;
-  border-top: 1px dashed rgba(15, 23, 42, 0.24);
-}
-
-[data-theme="dark"] .cp-footer-top-rule {
-  border-top-color: rgba(147, 164, 255, 0.24);
-}
-
-.cp-footer-frame {
-  position: relative;
-  z-index: 2;
-  border-left: 1px dashed rgba(15, 23, 42, 0.24);
-  border-right: 1px dashed rgba(15, 23, 42, 0.24);
-}
-
-[data-theme="dark"] .cp-footer-frame {
-  border-left-color: rgba(147, 164, 255, 0.24);
-  border-right-color: rgba(147, 164, 255, 0.24);
+  background: #1E32FF;
+  color: #FFFFFF;
+  padding: 64px 0 40px 0;
 }
 
 .cp-footer-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.cp-footer-col {
-  padding: 40px 28px 64px 28px;
-  border-right: 1px dashed rgba(15, 23, 42, 0.14);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-[data-theme="dark"] .cp-footer-col {
-  border-right-color: rgba(147, 164, 255, 0.16);
-}
-
-.cp-footer-col:last-child {
-  border-right: none;
-}
-
-.cp-footer-brand-col {
-  align-items: flex-start;
-  text-align: left;
-}
-
-.cp-footer-tagline {
-  margin-top: 14px;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--text-muted);
-}
-
-.cp-footer-copy {
-  margin-top: 18px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-dim);
+  grid-template-columns: repeat(3, 1fr) 1.35fr;
+  gap: 36px;
 }
 
 .cp-footer-col-head {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text-main);
-  margin-bottom: 18px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.45);
+  padding-top: 14px;
+  margin-bottom: 22px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: #FFFFFF;
 }
 
 .cp-footer-links {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .cp-footer-link {
   background: transparent;
   border: none;
-  color: var(--text-muted);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 400;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: left;
   cursor: pointer;
-  padding: 2px 6px;
-  border-radius: var(--radius-btn);
-  transition: color var(--transition-fast), background var(--transition-fast);
+  padding: 2px 0;
+  transition: color var(--transition-fast);
 }
 
 .cp-footer-link:hover {
-  color: var(--cobalt);
-  background: var(--cobalt-soft);
+  color: #FFFFFF;
+  text-decoration: underline;
 }
 
-[data-theme="dark"] .cp-footer-link:hover {
-  color: #93A4FF;
-}
-
-.cp-footer-mountains-wrap {
-  position: relative;
+.cp-footer-input-line {
   width: 100%;
-  margin-top: -18px;
-  pointer-events: none;
-  user-select: none;
-  z-index: 1;
-  line-height: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55);
+  padding: 10px 0;
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  outline: none;
+  margin-bottom: 16px;
 }
 
-.cp-footer-mountains-img {
-  width: 100%;
-  height: auto;
-  max-height: 440px;
-  object-fit: cover;
-  object-position: bottom center;
-  display: block;
-  opacity: 0.9;
+.cp-footer-input-line::placeholder {
+  color: rgba(255, 255, 255, 0.65);
 }
 
-[data-theme="dark"] .cp-footer-mountains-img {
-  filter: invert(0.92) hue-rotate(190deg) contrast(1.05);
-  opacity: 0.52;
+.cp-btn-footer-white {
+  background: #FFFFFF;
+  color: #1E32FF;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 11px 18px;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cp-btn-footer-white:hover {
+  background: #EEF1FF;
+}
+
+.cp-footer-bottom {
+  margin-top: 52px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 /* ==========================================================================
@@ -2721,8 +2700,6 @@ button:hover .cta-arrow {
   .cp-disconnect-left { position: static; }
   .cp-accordion-body { padding: 0 12px 24px 12px; }
   .cp-footer-grid { grid-template-columns: 1fr 1fr; }
-  .cp-footer-col { padding: 28px 20px 36px 20px; border-bottom: 1px dashed rgba(15, 23, 42, 0.14); }
-  .cp-footer-col:nth-child(2n) { border-right: none; }
 }
 
 @media (max-width: 640px) {
@@ -2731,8 +2708,7 @@ button:hover .cta-arrow {
   .explainer-key-metrics {
     grid-template-columns: 1fr;
   }
-  .cp-footer-col { border-right: none; align-items: flex-start; text-align: left; }
-  .cp-footer-links { align-items: flex-start; }
+  .cp-hero-section { padding: 40px 0 210px 0; }
   .cp-disconnect-item {
     grid-template-columns: 1fr;
     gap: 14px;

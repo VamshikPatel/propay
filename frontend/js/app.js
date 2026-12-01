@@ -715,12 +715,12 @@ class ProPayApp {
       lineH.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
       cross.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
 
-      const heroHalftone = document.getElementById('cp-hero-halftone');
-      if (heroHalftone && window.innerWidth > 0 && window.innerHeight > 0) {
+      const heroMountains = document.getElementById('cp-hero-mountains');
+      if (heroMountains && window.innerWidth > 0 && window.innerHeight > 0) {
         const px = ((x / window.innerWidth) - 0.5) * -12;
         const py = ((y / window.innerHeight) - 0.5) * -8;
-        heroHalftone.style.setProperty('--hero-px', `${px.toFixed(1)}px`);
-        heroHalftone.style.setProperty('--hero-py', `${py.toFixed(1)}px`);
+        heroMountains.style.setProperty('--hero-px', `${px.toFixed(1)}px`);
+        heroMountains.style.setProperty('--hero-py', `${py.toFixed(1)}px`);
       }
     };
 
