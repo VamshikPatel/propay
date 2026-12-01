@@ -6,7 +6,7 @@
   <title>ProPay — Real-Time Banking Fraud &amp; Quishing Defense</title>
   <link rel="icon" type="image/svg+xml" href="images/propay-logo.svg?v=2" />
   <link rel="icon" type="image/png" href="images/propay-logo-64.png?v=2" />
-  <link rel="stylesheet" href="css/styles.css?v=15.0" />
+  <link rel="stylesheet" href="css/styles.css?v=16.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -687,61 +687,65 @@
   </main>
 
   <!-- ====================================================================
-       ELECTRIC COBALT FOOTER (Matches Screenshot 10)
+       ARCHITECTURAL ALPINE-ENGRAVED 4-COLUMN FOOTER
        ==================================================================== -->
   <footer class="cp-footer">
+    <div class="cp-footer-top-rule" aria-hidden="true"></div>
+
     <div class="grid-container">
-      <div class="cp-footer-grid">
-        <div>
-          <div class="cp-footer-col-head">[ Explore: ]</div>
-          <div class="cp-footer-links">
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-hero')">Home / Overview</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-problem')">The Payment Disconnect</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-simulator')">Phone Simulator</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-defense')">How It Works</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-pipeline')">5-Step Pipeline</button>
-          </div>
-        </div>
-
-        <div>
-          <div class="cp-footer-col-head">[ Architecture: ]</div>
-          <div class="cp-footer-links">
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.openModal('modal-hld')">C4 Level 2 HLD</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.openModal('modal-ollama')">Strict Ollama Scope</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-metrics')">Detection Benchmarks</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-feed')">Bank SOC Stream</button>
-          </div>
-        </div>
-
-        <div>
-          <div class="cp-footer-col-head">[ Alerts &amp; Setup: ]</div>
-          <div class="cp-footer-links">
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.openModal('modal-email-alert')">Email Alert Preview</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.openModal('modal-smtp-config')">SMTP Configuration</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.loadPreset('quishing'); window.proPayApp.scrollTo('section-simulator');">Test Quishing Block</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.loadPreset('clean'); window.proPayApp.scrollTo('section-simulator');">Test Clean Checkout</button>
-          </div>
-        </div>
-
-        <div>
-          <div class="cp-footer-col-head">[ Dispatch a quick test receipt ]</div>
-          <p style="font-family:var(--font-mono); font-size:11.5px; line-height:1.6; color:rgba(255,255,255,0.88); margin-bottom:14px;">
-            Enter your email to preview and test ProPay's automated fraud notification workflow.
-          </p>
-          <form onsubmit="event.preventDefault(); window.proPayApp.sendFooterQuickEmail();">
-            <input type="email" class="cp-footer-input-line" id="footer-email-input" placeholder="Your email*" required />
-            <button type="submit" class="cp-btn-footer-white">
-              <span>Send Test Alert</span>
-              <span>↗</span>
+      <div class="cp-footer-frame">
+        <div class="cp-footer-grid">
+          <!-- Col 1: Brand & Copyright -->
+          <div class="cp-footer-col cp-footer-brand-col">
+            <button type="button" class="brand-logo" onclick="window.proPayApp.resetView()" style="padding-left:0;" aria-label="ProPay Home">
+              <div class="logo-mark">
+                <img src="images/propay-logo.svg?v=2" alt="ProPay" class="brand-logo-img" />
+              </div>
+              <span class="logo-text" style="font-size:19px;">ProPay</span>
             </button>
-          </form>
+            <p class="cp-footer-tagline">
+              Pre-PIN scam &amp; quishing shield<br/>
+              for instant UPI payments
+            </p>
+            <p class="cp-footer-copy">© 2026 ProPay Security</p>
+          </div>
+
+          <!-- Col 2: Product -->
+          <div class="cp-footer-col">
+            <div class="cp-footer-col-head">Product</div>
+            <div class="cp-footer-links">
+              <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-hero')">Overview</button>
+              <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-simulator')">Phone Simulator</button>
+              <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-defense')">How It Works</button>
+            </div>
+          </div>
+
+          <!-- Col 3: Architecture -->
+          <div class="cp-footer-col">
+            <div class="cp-footer-col-head">Architecture</div>
+            <div class="cp-footer-links">
+              <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-pipeline')">5-Step Flow</button>
+              <button type="button" class="cp-footer-link" onclick="window.proPayApp.openModal('modal-hld')">System HLD</button>
+              <button type="button" class="cp-footer-link" onclick="window.proPayApp.openModal('modal-ollama')">Privacy Scope</button>
+            </div>
+          </div>
+
+          <!-- Col 4: Alerts -->
+          <div class="cp-footer-col">
+            <div class="cp-footer-col-head">Alerts</div>
+            <div class="cp-footer-links">
+              <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-feed')">Recent Scans</button>
+              <button type="button" class="cp-footer-link" onclick="window.proPayApp.openModal('modal-email-alert')">Email Preview</button>
+              <button type="button" class="cp-footer-link" onclick="window.proPayApp.openModal('modal-smtp-config')">SMTP Settings</button>
+            </div>
+          </div>
         </div>
       </div>
+    </div>
 
-      <div class="cp-footer-bottom">
-        <span>© 2026 ProPay Security. Instant UPI &amp; QR Scam Protection.</span>
-        <span>Real-Time Name Match · Pre-PIN Freeze · Instant Email Alerts</span>
-      </div>
+    <!-- Alpine Engraved Mountain Ridge Backdrop -->
+    <div class="cp-footer-mountains-wrap" aria-hidden="true">
+      <img src="images/footer-mountains.webp" alt="" class="cp-footer-mountains-img" loading="lazy" />
     </div>
   </footer>
 
