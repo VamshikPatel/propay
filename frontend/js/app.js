@@ -87,6 +87,11 @@ class ProPayApp {
   toggleTheme() {
     const current = document.documentElement.getAttribute('data-theme') || 'light';
     const next = current === 'light' ? 'dark' : 'light';
+    this.setTheme(next);
+  }
+
+  setTheme(mode) {
+    const next = mode === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('propay-theme', next);
 
@@ -96,6 +101,17 @@ class ProPayApp {
     if (toggle) toggle.setAttribute('aria-checked', next === 'dark');
 
     this.showToast(`Switched to ${next === 'dark' ? 'Dark' : 'Light'} Monochrome Theme`);
+  }
+
+  switchFlowTab(tabId) {
+    document.querySelectorAll('.v-seg-tab').forEach(btn => {
+      const isMatch = btn.getAttribute('data-flow-tab') === tabId;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+    });
+    document.querySelectorAll('.v-flow-panel').forEach(panel => {
+      panel.classList.toggle('active', panel.id === `flow-panel-${tabId}`);
+    });
   }
 
   bindEvents() {
@@ -109,9 +125,9 @@ class ProPayApp {
       }
     });
 
-    // Click outside header closes mobile menu and MORE dropdown
+    // Click outside header closes mobile menu and Resources dropdown
     document.addEventListener('click', (e) => {
-      const header = document.querySelector('.dodo-header');
+      const header = document.querySelector('.v-header') || document.querySelector('.dodo-header');
       const moreWrap = document.getElementById('nav-more-wrap');
       if (header && !header.contains(e.target)) {
         this.closeMobileMenu();
@@ -763,7 +779,7 @@ class ProPayApp {
 
   updateActiveNavFromScroll() {
     if (document.querySelector('.modal-backdrop.active')) return;
-    const sections = ['section-hero', 'section-problem', 'section-simulator', 'section-defense', 'section-feed'];
+    const sections = ['section-hero', 'section-simulator', 'section-features', 'section-defense', 'section-feed'];
     const scrollPos = window.scrollY + 140;
     let activeId = 'section-hero';
 
@@ -805,7 +821,7 @@ class ProPayApp {
     if (heroInput && simInput) {
       simInput.value = heroInput.value.trim();
     }
-    this.scrollTo('simulator');
+    this.scrollTo('section-simulator');
     this.executeSimulation();
   }
 
