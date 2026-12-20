@@ -3,556 +3,491 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ProPay — Real-Time Banking Fraud &amp; Quishing Defense</title>
+  <title>ProPay — Stop fake QR scams before you enter your PIN</title>
   <link rel="icon" type="image/svg+xml" href="images/propay-logo.svg?v=2" />
   <link rel="icon" type="image/png" href="images/propay-logo-64.png?v=2" />
-  <link rel="stylesheet" href="css/styles.css?v=19.0" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
-<body class="dodo-hero-canvas">
-
-  <!-- Live Viewport Coordinate Crosshair -->
-  <div class="cp-cursor-reticle" id="cp-cursor-reticle" aria-hidden="true">
-    <div class="cp-cursor-line-v" id="cp-cursor-line-v"></div>
-    <div class="cp-cursor-line-h" id="cp-cursor-line-h"></div>
-    <div class="cp-cursor-cross" id="cp-cursor-cross">
-      <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <line x1="7" y1="1.5" x2="7" y2="12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
-        <line x1="1.5" y1="7" x2="12.5" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
-      </svg>
-    </div>
-  </div>
+<body>
 
   <!-- ====================================================================
-       MONOCHROME MINIMALIST HEADER
+       STICKY SINGLE-ROW NAVIGATION (Vercel Architecture)
        ==================================================================== -->
-  <header class="dodo-header">
-    <div class="header-inner">
-
-      <!-- Brand Logo (4-Corner Convergence Emblem) -->
-      <button type="button" class="brand-logo" onclick="window.proPayApp.resetView()" aria-label="ProPay Home">
-        <div class="logo-mark">
+  <header class="v-header" id="v-header">
+    <div class="v-header-inner">
+      <div class="v-header-left">
+        <button type="button" class="v-brand" onclick="window.proPayApp.resetView()" aria-label="ProPay Home">
           <img src="images/propay-logo.svg?v=2" alt="ProPay" class="brand-logo-img" />
-        </div>
-        <div class="brand-wordmark">
-          <span class="logo-text">ProPay</span>
-          <span class="logo-sub">Defense</span>
-        </div>
-      </button>
+          <span class="v-brand-name">ProPay</span>
+        </button>
 
-      <!-- Clean 2-Column Navigation (Matches Architectural Reference) -->
-      <nav class="nav-menu" id="main-nav-menu" aria-label="Primary Navigation">
-        <div class="nav-col">
-          <button type="button" class="nav-link active" data-target="section-hero" onclick="window.proPayApp.scrollTo('section-hero')">Overview</button>
-          <button type="button" class="nav-link" data-target="section-problem" onclick="window.proPayApp.scrollTo('section-problem')">The Disconnect</button>
-          <button type="button" class="nav-link" data-target="section-simulator" onclick="window.proPayApp.scrollTo('section-simulator')">Phone Simulator</button>
-        </div>
-        <div class="nav-col">
-          <button type="button" class="nav-link" data-target="section-defense" onclick="window.proPayApp.scrollTo('section-defense')">How It Works</button>
-          <button type="button" class="nav-link" data-target="section-feed" onclick="window.proPayApp.scrollTo('section-feed')">Recent Scans</button>
+        <nav class="v-nav" id="main-nav-menu" aria-label="Primary Navigation">
+          <button type="button" class="v-nav-link active" data-target="section-hero" onclick="window.proPayApp.scrollTo('section-hero')">Overview</button>
+          <button type="button" class="v-nav-link" data-target="section-simulator" onclick="window.proPayApp.scrollTo('section-simulator')">Simulator</button>
+          <button type="button" class="v-nav-link" data-target="section-features" onclick="window.proPayApp.scrollTo('section-features')">Checks</button>
+          <button type="button" class="v-nav-link" data-target="section-defense" onclick="window.proPayApp.scrollTo('section-defense')">How It Works</button>
+          <button type="button" class="v-nav-link" data-target="section-feed" onclick="window.proPayApp.scrollTo('section-feed')">Activity</button>
+
           <div class="nav-dropdown-wrap" id="nav-more-wrap">
-            <button type="button" class="nav-link" id="btn-nav-more" onclick="window.proPayApp.toggleMoreDropdown(event)" aria-expanded="false" aria-haspopup="true">
-              <span>More</span>
-              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"/>
+            <button type="button" class="v-nav-link v-nav-more" id="btn-nav-more" onclick="window.proPayApp.toggleMoreDropdown(event)" aria-expanded="false" aria-haspopup="true">
+              <span>Resources</span>
+              <svg class="chevron-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6l4 4 4-4" />
               </svg>
             </button>
             <div class="nav-dropdown-menu" id="nav-more-dropdown" role="menu">
               <button type="button" class="nav-dropdown-item" data-modal="modal-hld" onclick="window.proPayApp.openModal('modal-hld')">
-                <span>Architecture HLD</span>
-                <span class="dropdown-arrow-box">↗</span>
+                <span class="dropdown-item-text">
+                  <strong>Architecture HLD</strong>
+                  <small>Dual-speed pipeline &amp; SHA-256 ledger</small>
+                </span>
+                <span class="dropdown-arrow">↗</span>
               </button>
               <button type="button" class="nav-dropdown-item" data-modal="modal-ollama" onclick="window.proPayApp.openModal('modal-ollama')">
-                <span>AI Privacy Scope</span>
-                <span class="dropdown-arrow-box">↗</span>
+                <span class="dropdown-item-text">
+                  <strong>AI Privacy Scope</strong>
+                  <small>Local-only Ollama inspection boundary</small>
+                </span>
+                <span class="dropdown-arrow">↗</span>
               </button>
               <button type="button" class="nav-dropdown-item" data-modal="modal-email-alert" onclick="window.proPayApp.openModal('modal-email-alert')">
-                <span>Email Alert Viewer</span>
-                <span class="dropdown-arrow-box">↗</span>
+                <span class="dropdown-item-text">
+                  <strong>Email Alert Viewer</strong>
+                  <small>Customer &amp; SOC incident previews</small>
+                </span>
+                <span class="dropdown-arrow">↗</span>
               </button>
               <button type="button" class="nav-dropdown-item" data-modal="modal-smtp-config" onclick="window.proPayApp.openModal('modal-smtp-config')">
-                <span>SMTP Settings</span>
-                <span class="dropdown-arrow-box">↗</span>
+                <span class="dropdown-item-text">
+                  <strong>SMTP Settings</strong>
+                  <small>Configure outbound alert relay</small>
+                </span>
+                <span class="dropdown-arrow">↗</span>
               </button>
             </div>
           </div>
-        </div>
-      </nav>
+        </nav>
+      </div>
 
-      <!-- Action Buttons -->
-      <div class="header-actions">
-        <button type="button" class="magic-theme-toggle" id="shadcn-theme-toggle" onclick="window.proPayApp.toggleTheme()" title="Toggle Theme (Light / Dark)" aria-label="Toggle Theme">
-          <div class="magic-toggle-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/>
-            </svg>
-          </div>
-          <span id="theme-nav-label" style="display:none;">Dark</span>
+      <div class="v-header-actions">
+        <button type="button" class="v-icon-btn" id="shadcn-theme-toggle" onclick="window.proPayApp.toggleTheme()" title="Toggle Theme (Light / Dark)" aria-label="Toggle Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" />
+          </svg>
+          <span id="theme-nav-label" class="sr-only">Dark</span>
         </button>
 
-        <button type="button" class="btn-signup" onclick="window.proPayApp.scrollTo('section-simulator')">
-          <span>Try Simulator</span>
-          <span class="cta-arrow">↗</span>
+        <button type="button" class="v-btn-outline v-hide-sm" onclick="window.proPayApp.openModal('modal-smtp-config')">
+          Configure SMTP
+        </button>
+
+        <button type="button" class="v-btn-primary" onclick="window.proPayApp.scrollTo('section-simulator')">
+          Try Simulator
         </button>
 
         <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" onclick="window.proPayApp.toggleMobileMenu()" title="Menu" aria-label="Toggle Navigation Menu" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="6" x2="21" y2="6"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
           </svg>
         </button>
       </div>
-
     </div>
   </header>
 
-  <main class="main-body">
+  <main class="v-main">
 
     <!-- ====================================================================
-         SECTION 1: HERO (Full-Width Monochrome Mountain Plate + Split)
+         1. CENTERED HERO + EMBEDDED INTERACTIVE SIMULATOR WINDOW
          ==================================================================== -->
-    <section class="cp-hero-section" id="section-hero">
-      <div class="grid-container" style="width:100%;">
-        <!-- Full-Width Monochrome Mountain Showcase -->
-        <div class="cp-hero-banner-frame">
-          <div class="cp-hero-mountains-wrap" id="cp-hero-mountains" aria-hidden="true">
-            <img src="images/hero-mountains.webp" alt="ProPay Monochrome Mountain Horizon" class="cp-hero-mountains-img" />
-          </div>
+    <section class="v-section v-hero" id="section-hero">
+      <div class="v-frame">
+        <span class="v-cross v-cross-tl" aria-hidden="true">+</span>
+        <span class="v-cross v-cross-tr" aria-hidden="true">+</span>
+
+        <div class="v-hero-atmosphere" aria-hidden="true">
+          <div class="v-hero-grid-bg"></div>
+          <div class="v-hero-glow"></div>
         </div>
 
-        <!-- Editorial 2-Column Hero Split Below Banner -->
-        <div class="cp-hero-grid">
-          <div>
-            <span class="cp-hero-eyebrow">[PROPAY · PRE-PIN QUISHING &amp; PAYMENT SHIELD]</span>
-            <h1 class="hero-headline" style="margin-bottom:0;">
-              Your payments.<br/>
-              Our protection.<br/>
-              Zero anxiety.
-            </h1>
-          </div>
+        <div class="v-hero-copy">
+          <button type="button" class="v-eyebrow-pill" onclick="window.proPayApp.scrollTo('section-features')">
+            <span class="v-status-dot"></span>
+            <span>Pre-PIN UPI Protection</span>
+            <span class="v-pill-arrow">→</span>
+          </button>
 
-          <div class="cp-hero-right-stack">
-            <p class="hero-subtitle">
-              We catch fake QR stickers, spoofed merchant handles, and phishing SMS links in real time — freezing risky UPI transfers before you enter your PIN.
-            </p>
-            <div class="cp-hero-callout">
-              <div>Stopping fraud in <span class="cp-bracket-highlight">[<span id="hero-rotating-vector">Quishing</span>]</span></div>
-              <div style="color:var(--text-muted);">We verify the entire intent before debit.</div>
-            </div>
-            <div class="hero-cta-pair">
-              <button type="button" class="btn-cobalt-solid" onclick="window.proPayApp.scrollTo('section-simulator')">
-                <span>Try Phone Simulator</span>
-                <span class="cta-arrow">↗</span>
-              </button>
-              <button type="button" class="btn-cobalt-outline" onclick="window.proPayApp.scrollTo('section-defense')">
-                <span>See How It Works</span>
-                <span class="cta-arrow">↗</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          <h1 class="v-display-h1">
+            Stop fake QR scams before<br class="v-br-desktop" /> you enter your PIN.
+          </h1>
 
-    <!-- ====================================================================
-         SECTION 2: PROBLEM CONTRAST ("The Payment Disconnect")
-         ==================================================================== -->
-    <section class="cp-disconnect-section" id="section-problem">
-      <div class="grid-container">
-        <p class="cp-disconnect-lead">
-          Why so many people lose money to QR code scams (or trust spoofed checkout screens).
-        </p>
-      </div>
-
-      <div class="crosshair-plus" aria-hidden="true"></div>
-
-      <div class="grid-container">
-        <div class="cp-disconnect-split">
-          <div class="cp-disconnect-left">
-            <h2 class="cp-section-display">
-              The<br/>
-              Payment<br/>
-              Disconnect
-            </h2>
-          </div>
-
-          <div class="cp-disconnect-rows" id="cp-disconnect-rows">
-            <div class="cp-disconnect-aura" id="cp-disconnect-aura" aria-hidden="true"></div>
-
-            <div class="cp-disconnect-item is-lit" data-step="0">
-              <div class="cp-arrow-tile" aria-hidden="true">
-                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter">
-                  <line x1="4" y1="14" x2="23" y2="14"/>
-                  <polyline points="17 8 23 14 17 20"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="cp-disconnect-title">The sticker swap blindspot</h3>
-                <p class="cp-disconnect-desc">
-                  Scammers paste fake QR stickers over genuine shop counters. Your camera scans a normal code showing "Starbucks Official", while the hidden payout VPA routes to a personal wallet.
-                </p>
-              </div>
-            </div>
-
-            <div class="cp-disconnect-item" data-step="1">
-              <div class="cp-arrow-tile" aria-hidden="true">
-                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter">
-                  <line x1="4" y1="14" x2="23" y2="14"/>
-                  <polyline points="17 8 23 14 17 20"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="cp-disconnect-title">Irreversible 1-second rails</h3>
-                <p class="cp-disconnect-desc">
-                  Instant UPI transfers settle irreversibly the moment you confirm your 4-digit PIN. Once funds leave your account, chargebacks rarely recover stolen cash.
-                </p>
-              </div>
-            </div>
-
-            <div class="cp-disconnect-item" data-step="2">
-              <div class="cp-arrow-tile" aria-hidden="true">
-                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter">
-                  <line x1="4" y1="14" x2="23" y2="14"/>
-                  <polyline points="17 8 23 14 17 20"/>
-                </svg>
-              </div>
-              <div>
-                <h3 class="cp-disconnect-title">Post-fraud bank delays</h3>
-                <p class="cp-disconnect-desc">
-                  Legacy bank fraud queues run in batches hours after settlement — long after scammers drain mule wallets across multiple switches.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 3: INTERACTIVE PHONEPE-STYLE SMARTPHONE SIMULATOR
-         ==================================================================== -->
-    <section class="cp-simulator-section" id="section-simulator">
-      <div class="grid-container">
-        <div class="cp-sim-top-bar">
-          <div>
-            <span class="pill-badge-indigo">[01 · LIVE INTERACTIVE SANDBOX]</span>
-            <h2 class="cp-section-display">Experience ProPay on a Real Phone</h2>
-          </div>
-          <p class="hero-subtitle" style="margin-bottom:0; max-width:440px;">
-            Switch between a verified shop, a fake QR overlay, and a deceptive SMS link — or paste your own URI below.
+          <p class="v-hero-lead">
+            ProPay verifies every QR code and payment link in real time — freezing sticker swaps and phishing traps while genuine store payments go through instantly.
           </p>
-        </div>
 
-        <div class="dodo-bento-card">
-          <!-- Scenario Selector Tabs -->
-          <div class="dodo-scenarios-group">
-            <button type="button" class="preset-tab" id="btn-p-clean" onclick="window.proPayApp.loadPreset('clean')">
-              <span class="dot-status green"></span>
-              <span>Scenario A · Safe Local Store (₹30)</span>
-            </button>
-            <button type="button" class="preset-tab active" id="btn-p-quishing" onclick="window.proPayApp.loadPreset('quishing')">
-              <span class="dot-status red"></span>
-              <span>Scenario B · Fake QR Sticker (₹350)</span>
-            </button>
-            <button type="button" class="preset-tab" id="btn-p-smishing" onclick="window.proPayApp.loadPreset('smishing')">
-              <span class="dot-status amber"></span>
-              <span>Scenario C · Phishing SMS Link (₹4,999)</span>
-            </button>
-          </div>
-
-          <!-- Custom Input & Alert Email Bar -->
-          <div class="sim-controls-row">
-            <input type="text" class="sim-search-input" id="sim-input" value="upi://pay?pa=scammer_wallet@paytm&pn=Starbucks%20Official%20Merchant&am=350" placeholder="Paste custom UPI URI or URL to inspect..." style="flex:2; min-width:260px;" />
-            <input type="email" class="smtp-live-input" id="sim-email-input" value="sveeresh004@gmail.com" placeholder="Your alert email..." style="flex:1; min-width:200px;" />
-            <button type="button" class="btn-execute" id="btn-run-sim" onclick="window.proPayApp.executeSimulation()">
-              Run Scan ↗
-            </button>
-            <button type="button" class="btn-smtp-config-gear" onclick="window.proPayApp.openModal('modal-smtp-config')" title="Configure Outbound SMTP">⚙ Email Settings</button>
-          </div>
-
-          <!-- Live Phone Simulator & Security Explainer Output -->
-          <div id="telemetry-output">
-            <!-- Populated dynamically by window.proPayApp.renderTelemetry() -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 4: TONAL MONOCHROME SHOWCASE BAND
-         ==================================================================== -->
-    <section class="cp-gradient-band" id="section-dual-speed">
-      <div class="grid-container">
-        <div class="cp-gradient-hero">
-          <h2 class="cp-gradient-title">
-            Instant Checks.<br/>
-            Zero Checkout Delay.
-          </h2>
-          <p class="cp-gradient-desc">
-            Genuine shop payments go through right away—no loading spinners, no extra taps. ProPay verifies who really owns a QR code before your UPI PIN screen opens, stepping in only when something looks suspicious.
-          </p>
-        </div>
-
-        <div class="cp-gradient-pillars">
-          <div class="cp-pillar-col">
-            <span class="cp-pillar-num">01</span>
-            <div class="cp-pillar-rule"></div>
-            <h3 class="cp-pillar-title">Real-Time Name Match</h3>
-            <p class="cp-pillar-text">
-              Checks that the shop name shown on your screen actually matches the bank account receiving your money—catching pasted QR stickers immediately.
-            </p>
-          </div>
-
-          <div class="cp-pillar-col">
-            <span class="cp-pillar-num">02</span>
-            <div class="cp-pillar-rule"></div>
-            <h3 class="cp-pillar-title">Rapid-Drain Blocker</h3>
-            <p class="cp-pillar-text">
-              Notices repeated payment bursts heading to the same suspicious account and pauses them automatically before your balance can be drained.
-            </p>
-          </div>
-
-          <div class="cp-pillar-col">
-            <span class="cp-pillar-num">03</span>
-            <div class="cp-pillar-rule"></div>
-            <h3 class="cp-pillar-title">Locked Safety Proof</h3>
-            <p class="cp-pillar-text">
-              Keeps a tamper-proof receipt of every checked or blocked transfer so you always have verified proof that your money stayed safe.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 5: END-TO-END ACCORDION DEFENSE STACK
-         ==================================================================== -->
-    <section class="cp-accordion-section" id="section-defense">
-      <div class="grid-container">
-        <div class="cp-accordion-grid">
-          <div>
-            <span class="pill-badge-indigo">[02 · HOW PROPAY PROTECTS YOU]</span>
-            <h2 class="cp-section-display">
-              Simple<br/>
-              Everyday<br/>
-              Protection
-            </h2>
-          </div>
-
-          <div class="cp-accordion-list" id="cp-accordion-list">
-            <div class="cp-accordion-item open">
-              <button type="button" class="cp-accordion-trigger" onclick="window.proPayApp.toggleAccordion(this)">
-                <span class="cp-acc-index">01</span>
-                <span class="cp-acc-title">Verified Shop Name Check</span>
-                <span class="cp-acc-icon">−</span>
-              </button>
-              <div class="cp-accordion-body">
-                <p class="cp-acc-copy">
-                  Reads the QR code or payment link as soon as you scan and verifies that the displayed store name matches the real bank account behind it—before you enter your PIN.
-                </p>
-                <button type="button" class="btn-cobalt-outline" onclick="window.proPayApp.scrollTo('section-simulator')">
-                  <span>Try in Simulator</span>
-                  <span class="cta-arrow">↗</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="cp-accordion-item">
-              <button type="button" class="cp-accordion-trigger" onclick="window.proPayApp.toggleAccordion(this)">
-                <span class="cp-acc-index">02</span>
-                <span class="cp-acc-title">Fake QR Sticker Shield</span>
-                <span class="cp-acc-icon">+</span>
-              </button>
-              <div class="cp-accordion-body">
-                <p class="cp-acc-copy">
-                  If someone pasted a personal wallet QR sticker over a real store stand (like a coffee shop or bank counter), ProPay catches the mismatch right away and stops the transfer.
-                </p>
-                <button type="button" class="btn-cobalt-outline" onclick="window.proPayApp.loadPreset('quishing'); window.proPayApp.scrollTo('section-simulator');">
-                  <span>Run Sticker Scam Demo</span>
-                  <span class="cta-arrow">↗</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="cp-accordion-item">
-              <button type="button" class="cp-accordion-trigger" onclick="window.proPayApp.toggleAccordion(this)">
-                <span class="cp-acc-index">03</span>
-                <span class="cp-acc-title">Plain-English Scam Warnings</span>
-                <span class="cp-acc-icon">+</span>
-              </button>
-              <div class="cp-accordion-body">
-                <p class="cp-acc-copy">
-                  Instead of confusing error codes, ProPay pauses suspicious transfers and tells you in clear, everyday language who would have received your money and why it looked risky.
-                </p>
-                <button type="button" class="btn-cobalt-outline" onclick="window.proPayApp.openModal('modal-ollama')">
-                  <span>See Privacy &amp; Tech Details</span>
-                  <span class="cta-arrow">↗</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="cp-accordion-item">
-              <button type="button" class="cp-accordion-trigger" onclick="window.proPayApp.toggleAccordion(this)">
-                <span class="cp-acc-index">04</span>
-                <span class="cp-acc-title">Instant Email Alerts &amp; Receipts</span>
-                <span class="cp-acc-icon">+</span>
-              </button>
-              <div class="cp-accordion-body">
-                <p class="cp-acc-copy">
-                  Automatically sends an instant alert to your email whenever a scam attempt is stopped, complete with a locked receipt confirming ₹0 was debited from your bank.
-                </p>
-                <button type="button" class="btn-cobalt-outline" onclick="window.proPayApp.openModal('modal-email-alert')">
-                  <span>Preview Alert Email</span>
-                  <span class="cta-arrow">↗</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 6: TRACK RECORD & METRICS BENTO GRID
-         ==================================================================== -->
-    <section class="cp-metrics-section" id="section-metrics">
-      <div class="grid-container">
-        <div class="cp-metrics-top">
-          <div class="cp-cobalt-banner-side">
-            <div class="cp-pixel-display">Our Shield</div>
-            <div class="cp-pixel-sub">Real Protection At A Glance</div>
-          </div>
-
-          <div class="cp-floating-proof-card">
-            <div class="cp-proof-head">
-              <div>
-                <div class="cp-proof-title">Fake QR Sticker<br/>Stopped Pre-PIN</div>
-                <span class="cp-bracket-highlight" style="font-family:var(--font-mono); font-size:12px;">[Sticker Scam Blocked]</span>
-              </div>
-              <button type="button" class="cp-proof-arrow-box" onclick="window.proPayApp.loadPreset('quishing'); window.proPayApp.scrollTo('section-simulator');">
-                <span style="font-size:18px;">↗</span>
-                <span>Inspect</span>
-              </button>
-            </div>
-
-            <p class="cp-disconnect-desc" style="font-size:12px;">
-              Stopped a ₹350 scan claiming "Starbucks Official Merchant" that secretly pointed to personal account <code>scammer_wallet@paytm</code>.
-            </p>
-
-            <div style="display:flex; justify-content:space-between; border-top:1px dashed var(--border-subtle); padding-top:12px; font-family:var(--font-mono); font-size:11px;">
-              <span style="color:var(--dodo-green-dark); font-weight:700;">₹0.00 DEBITED</span>
-              <span style="color:var(--text-dim);">LOCKED RECEIPT</span>
-            </div>
-          </div>
-
-          <div class="cp-cobalt-banner-side" style="align-items:flex-end; text-align:right;">
-            <div class="cp-pixel-display">&lt; 1ms</div>
-            <div class="cp-pixel-sub">Instant Safety Check</div>
-          </div>
-        </div>
-
-        <div class="cp-metrics-bottom">
-          <div class="cp-bento-cell">
-            <div class="cp-bento-cell-label">[STORE QR SCANS]</div>
-            <h3 class="cp-disconnect-title" style="margin-top:8px;">Counter Sticker Shield</h3>
-            <p class="cp-disconnect-desc">
-              Catches pasted fake QR stickers on shop counters before your PIN screen ever opens.
-            </p>
-          </div>
-
-          <div class="cp-bento-cell">
-            <div class="cp-bento-stat">100%</div>
-            <div class="cp-bento-stat-label">Pre-PIN Scam Interception</div>
-          </div>
-
-          <div class="cp-bento-cell">
-            <div class="cp-bento-cell-label">[SMS &amp; LINKS]</div>
-            <h3 class="cp-disconnect-title" style="margin-top:8px;">Fake Link Blocker</h3>
-            <p class="cp-disconnect-desc">
-              Spots deceptive KYC, bill-due, and cashback short links before they can trick you into paying.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         SECTION 7: VERTICAL 5-STEP TIMELINE ("From Scan to Safety")
-         ==================================================================== -->
-    <section class="cp-timeline-section" id="section-pipeline">
-      <div class="grid-container">
-        <div class="cp-timeline-grid">
-          <div class="cp-timeline-left">
-            <span class="cp-step-tag" style="margin-bottom:6px;">5 simple steps</span>
-            <h2 class="cp-section-display">
-              From Scan<br/>
-              to Safety
-            </h2>
-
-            <!-- Wireframe Monochrome Telemetry Sphere SVG -->
-            <div class="cp-orb-wrap" aria-hidden="true">
-              <div class="cp-orb-aura"></div>
-              <svg class="cp-orb-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.7"/>
-                <ellipse cx="100" cy="100" rx="88" ry="30" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>
-                <ellipse cx="100" cy="100" rx="88" ry="60" stroke="currentColor" stroke-width="1" stroke-opacity="0.4"/>
-                <ellipse cx="100" cy="100" rx="30" ry="88" stroke="currentColor" stroke-width="1" stroke-opacity="0.5"/>
-                <ellipse cx="100" cy="100" rx="60" ry="88" stroke="currentColor" stroke-width="1" stroke-opacity="0.4"/>
-                <line x1="12" y1="100" x2="188" y2="100" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
-                <line x1="100" y1="12" x2="100" y2="188" stroke="currentColor" stroke-width="1" stroke-opacity="0.45"/>
-                <circle cx="100" cy="100" r="6" fill="#0068D6"/>
+          <div class="v-hero-actions">
+            <button type="button" class="v-btn-primary v-btn-lg" onclick="window.proPayApp.scrollTo('section-simulator')">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 1.5l6.5 11.5h-13L8 1.5z" />
               </svg>
+              <span>Try Live Simulator</span>
+            </button>
+            <button type="button" class="v-btn-outline v-btn-lg" onclick="window.proPayApp.scrollTo('section-defense')">
+              See How It Works
+            </button>
+          </div>
+        </div>
+
+        <!-- Embedded Interactive Product Window (Hero Centerpiece) -->
+        <div class="v-app-window-wrap" id="section-simulator">
+          <div class="v-app-window">
+            <!-- Minimalist Window Chrome -->
+            <div class="v-window-chrome">
+              <div class="v-window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="v-window-title">propay / live-edge-inspector</div>
+              <div class="v-window-status">
+                <span class="v-live-dot"></span>
+                <span>EDGE GUARD ACTIVE</span>
+              </div>
+            </div>
+
+            <!-- Scenario Switcher & Input Toolbar -->
+            <div class="v-window-toolbar">
+              <div class="dodo-scenarios-group" role="tablist" aria-label="Payment scenarios">
+                <button type="button" class="preset-tab" id="btn-p-clean" onclick="window.proPayApp.loadPreset('clean')">
+                  <span class="dot-status green"></span>
+                  <span>Safe Store · ₹30</span>
+                </button>
+                <button type="button" class="preset-tab active" id="btn-p-quishing" onclick="window.proPayApp.loadPreset('quishing')">
+                  <span class="dot-status red"></span>
+                  <span>Fake QR Sticker · ₹350</span>
+                </button>
+                <button type="button" class="preset-tab" id="btn-p-smishing" onclick="window.proPayApp.loadPreset('smishing')">
+                  <span class="dot-status amber"></span>
+                  <span>Phishing Link · ₹4,999</span>
+                </button>
+              </div>
+
+              <div class="sim-controls-row">
+                <div class="v-input-group v-input-grow">
+                  <span class="v-input-prefix" aria-hidden="true">URI</span>
+                  <input type="text" class="sim-search-input" id="sim-input" value="upi://pay?pa=scammer_wallet@paytm&pn=Starbucks%20Official%20Merchant&am=350" placeholder="Paste custom UPI URI or URL to inspect..." />
+                </div>
+                <input type="email" class="smtp-live-input" id="sim-email-input" value="sveeresh004@gmail.com" placeholder="Alert email..." />
+                <button type="button" class="v-btn-primary v-btn-run" id="btn-run-sim" onclick="window.proPayApp.executeSimulation()">
+                  Run Scan ↗
+                </button>
+                <button type="button" class="v-btn-outline v-btn-gear" onclick="window.proPayApp.openModal('modal-smtp-config')" title="Configure Outbound SMTP" aria-label="Email Settings">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Phone Simulator & Safety Explainer Output -->
+            <div class="v-window-body">
+              <div id="telemetry-output">
+                <!-- Populated dynamically by window.proPayApp.renderTelemetry() -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <span class="v-cross v-cross-bl" aria-hidden="true">+</span>
+        <span class="v-cross v-cross-br" aria-hidden="true">+</span>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. PROTECTED RAILS STRIP
+         ==================================================================== -->
+    <section class="v-section v-rails-strip" aria-label="Protection surfaces">
+      <div class="v-frame v-rails-inner">
+        <span class="v-rails-label">Protects every scan surface</span>
+        <div class="v-rails-items">
+          <span>UPI Intent URIs</span>
+          <span>Counter QR Stickers</span>
+          <span>SMS Payment Links</span>
+          <span>Merchant Handles</span>
+          <span>SHA-256 Receipts</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. 2×2 SHARED-HAIRLINE FEATURE BENTO GRID
+         ==================================================================== -->
+    <section class="v-section" id="section-features">
+      <div class="v-frame">
+        <span class="v-cross v-cross-tl" aria-hidden="true">+</span>
+        <span class="v-cross v-cross-tr" aria-hidden="true">+</span>
+
+        <div class="v-section-head">
+          <span class="v-code-label">PRE-PIN VERIFICATION ENGINE</span>
+          <h2 class="v-h2">Instant checks. Zero checkout delay.</h2>
+          <p class="v-sub">
+            Genuine store payments open your UPI PIN screen right away. ProPay steps in only when a sticker, handle, or link fails verification.
+          </p>
+        </div>
+
+        <div class="v-bento-grid">
+          <!-- Cell 1: Instant Name Match -->
+          <article class="v-bento-cell">
+            <div class="v-bento-head">
+              <span class="v-bento-kicker">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                Name Match
+              </span>
+              <h3 class="v-bento-title">Catch pasted QR stickers before payment.</h3>
+              <p class="v-bento-desc">
+                Compares the displayed shop name against the real receiving bank handle inside the UPI URI in under a millisecond.
+              </p>
+            </div>
+            <div class="v-mini-widget">
+              <div class="v-diff-row">
+                <span class="v-diff-key">DISPLAYED</span>
+                <span class="v-diff-val">Starbucks Official Merchant</span>
+                <span class="v-chip neutral">pn</span>
+              </div>
+              <div class="v-diff-row v-diff-row-danger">
+                <span class="v-diff-key">ROUTES TO</span>
+                <span class="v-diff-val v-mono">scammer_wallet@paytm</span>
+                <span class="v-chip danger">MISMATCH</span>
+              </div>
+              <div class="v-diff-foot">
+                <span>Action: <strong>Payment frozen pre-PIN</strong></span>
+                <span class="v-mono">0.04ms</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cell 2: Rapid-Drain Blocker -->
+          <article class="v-bento-cell">
+            <div class="v-bento-head">
+              <span class="v-bento-kicker">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Velocity Guard
+              </span>
+              <h3 class="v-bento-title">Block rapid account-draining bursts.</h3>
+              <p class="v-bento-desc">
+                Tracks per-payee timestamps across a sliding 60-second window and pauses repeated requests heading to suspicious accounts.
+              </p>
+            </div>
+            <div class="v-mini-widget">
+              <div class="v-chart-head">
+                <span class="v-mono">60S SLIDING WINDOW</span>
+                <span class="v-chip info">LIMIT: 3 / MIN</span>
+              </div>
+              <div class="v-bars" aria-hidden="true">
+                <div class="v-bar" style="height:22%"></div>
+                <div class="v-bar" style="height:34%"></div>
+                <div class="v-bar" style="height:18%"></div>
+                <div class="v-bar" style="height:28%"></div>
+                <div class="v-bar" style="height:40%"></div>
+                <div class="v-bar" style="height:24%"></div>
+                <div class="v-bar" style="height:56%"></div>
+                <div class="v-bar v-bar-alert" style="height:92%"></div>
+                <div class="v-bar v-bar-alert" style="height:84%"></div>
+                <div class="v-bar" style="height:20%"></div>
+                <div class="v-bar" style="height:16%"></div>
+                <div class="v-bar" style="height:26%"></div>
+                <div class="v-threshold-line"></div>
+              </div>
+              <div class="v-diff-foot">
+                <span>Burst detected &amp; rate-limited</span>
+                <span class="v-mono">O(1) CHECK</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cell 3: Plain-English Scam Warnings -->
+          <article class="v-bento-cell">
+            <div class="v-bento-head">
+              <span class="v-bento-kicker">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                Explainability
+              </span>
+              <h3 class="v-bento-title">Plain-English warnings, never error codes.</h3>
+              <p class="v-bento-desc">
+                While a suspicious transfer stays paused, an isolated local AI worker summarizes the trick in one clear sentence — zero data leaves your device.
+              </p>
+            </div>
+            <div class="v-mini-widget">
+              <div class="v-term-line"><span class="v-term-tag">SCAN</span><span>bit.ly/urgent-kyc-refund</span></div>
+              <div class="v-term-line"><span class="v-term-tag">FLAG</span><span>SHORTENER_REDIRECT + URGENCY_LURE</span></div>
+              <div class="v-term-bubble">
+                “This SMS link disguises a shortened web address asking for urgent verification. Payment blocked before opening.”
+              </div>
+              <div class="v-diff-foot">
+                <span>Local Ollama · Zero PII exported</span>
+                <button type="button" class="v-inline-link" onclick="window.proPayApp.openModal('modal-ollama')">Privacy scope →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Cell 4: Tamper-Evident Safety Proof -->
+          <article class="v-bento-cell">
+            <div class="v-bento-head">
+              <span class="v-bento-kicker">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Audit Proof
+              </span>
+              <h3 class="v-bento-title">Tamper-evident receipts for every scan.</h3>
+              <p class="v-bento-desc">
+                Every cleared payment and blocked scam is chained with SHA-256 hashes and emailed instantly with confirmation that ₹0.00 left your bank.
+              </p>
+            </div>
+            <div class="v-mini-widget">
+              <div class="v-ledger-row">
+                <span class="v-mono">TX-8401</span>
+                <span class="v-mono v-muted">prev: 9a41f…c2</span>
+                <span class="v-chip success">CLEARED</span>
+              </div>
+              <div class="v-ledger-row v-ledger-active">
+                <span class="v-mono">TX-8402</span>
+                <span class="v-mono v-muted">hash: 3f0c8…7e</span>
+                <span class="v-chip success">₹0 DEBITED</span>
+              </div>
+              <div class="v-diff-foot">
+                <span>Immutable SHA-256 hash chain</span>
+                <button type="button" class="v-inline-link" onclick="window.proPayApp.openModal('modal-email-alert')">Preview email →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <span class="v-cross v-cross-bl" aria-hidden="true">+</span>
+        <span class="v-cross v-cross-br" aria-hidden="true">+</span>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. INTERACTIVE TABBED FLOW SHOWCASE ("From Scan to Safety")
+         ==================================================================== -->
+    <section class="v-section" id="section-defense">
+      <div class="v-frame">
+        <div class="v-section-head v-head-center">
+          <span class="v-code-label">HOW IT WORKS</span>
+          <h2 class="v-h2">From scan to safety.</h2>
+          <p class="v-sub">
+            Follow what happens in the split second between scanning a store QR code and entering your 4-digit PIN.
+          </p>
+
+          <div class="v-seg-tabs" role="tablist" aria-label="Protection flow steps">
+            <button type="button" class="v-seg-tab active" data-flow-tab="scan" onclick="window.proPayApp.switchFlowTab('scan')">01 Scan &amp; Parse</button>
+            <button type="button" class="v-seg-tab" data-flow-tab="verify" onclick="window.proPayApp.switchFlowTab('verify')">02 Name Match</button>
+            <button type="button" class="v-seg-tab" data-flow-tab="block" onclick="window.proPayApp.switchFlowTab('block')">03 Instant Block</button>
+            <button type="button" class="v-seg-tab" data-flow-tab="proof" onclick="window.proPayApp.switchFlowTab('proof')">04 Email Proof</button>
+          </div>
+        </div>
+
+        <div class="v-flow-stage">
+          <div class="v-flow-panel active" id="flow-panel-scan">
+            <div class="v-flow-text">
+              <span class="v-code-label">STEP 01 · EDGE INGRESS</span>
+              <h3 class="v-flow-title">You scan or tap a payment link as usual.</h3>
+              <p class="v-flow-desc">
+                No new habits required. When you scan a shop counter QR code or tap a link from SMS, ProPay extracts the payee address, display name, amount, and redirect chain immediately.
+              </p>
+              <div class="v-flow-actions">
+                <button type="button" class="v-btn-primary" onclick="window.proPayApp.loadPreset('clean'); window.proPayApp.scrollTo('section-simulator');">Try Safe Store Scan ↗</button>
+                <button type="button" class="v-btn-outline" onclick="window.proPayApp.openModal('modal-hld')">View Architecture</button>
+              </div>
+            </div>
+            <div class="v-flow-preview">
+              <div class="v-preview-box">
+                <div class="v-preview-header"><span>Parsed UPI Intent</span><span class="v-mono">urllib.parse</span></div>
+                <div class="v-kv"><span>pa (Payee VPA)</span><code>ramesh.tea@axisbank</code></div>
+                <div class="v-kv"><span>pn (Display Name)</span><code>Ramesh Tea Stall</code></div>
+                <div class="v-kv"><span>am (Amount)</span><code>₹30.00</code></div>
+                <div class="v-kv"><span>mc (Category)</span><code>5814 · Quick Service</code></div>
+              </div>
             </div>
           </div>
 
-          <div class="cp-timeline-steps">
-            <div class="cp-timeline-step">
-              <span class="cp-step-node">+</span>
-              <span class="cp-step-tag">[step 01]</span>
-              <h3 class="cp-step-title">You Scan or Tap a Link</h3>
-              <p class="cp-step-desc">
-                Scan a counter QR code at any store or tap a payment request link—just like you normally do in PhonePe, Google Pay, or Paytm.
+          <div class="v-flow-panel" id="flow-panel-verify">
+            <div class="v-flow-text">
+              <span class="v-code-label">STEP 02 · FAST-PATH HEURISTIC</span>
+              <h3 class="v-flow-title">Identity and velocity checked in under 1ms.</h3>
+              <p class="v-flow-desc">
+                Corporate display names are cross-checked against unverified consumer handles, URL shorteners are flagged, and burst patterns are caught across a sliding 60-second window.
               </p>
+              <div class="v-flow-actions">
+                <button type="button" class="v-btn-primary" onclick="window.proPayApp.loadPreset('quishing'); window.proPayApp.scrollTo('section-simulator');">Test Sticker Swap ↗</button>
+                <button type="button" class="v-btn-outline" onclick="window.proPayApp.openModal('modal-ollama')">AI Privacy Scope</button>
+              </div>
             </div>
-
-            <div class="cp-timeline-step">
-              <span class="cp-step-node">+</span>
-              <span class="cp-step-tag">[step 02]</span>
-              <h3 class="cp-step-title">Instant Identity Check</h3>
-              <p class="cp-step-desc">
-                Behind the scenes, ProPay checks in a fraction of a millisecond whether the displayed store name actually belongs to the destination bank account.
-              </p>
+            <div class="v-flow-preview">
+              <div class="v-preview-box">
+                <div class="v-preview-header"><span>Deterministic Checks</span><span class="v-mono">&lt; 1ms</span></div>
+                <div class="v-kv"><span>Authority vs Settlement</span><span class="v-chip danger">MISMATCH</span></div>
+                <div class="v-kv"><span>URL Redirect Guard</span><span class="v-chip success">CLEAN</span></div>
+                <div class="v-kv"><span>60s Velocity Window</span><span class="v-chip success">1 / 3 TXN</span></div>
+                <div class="v-kv"><span>Overall Decision</span><span class="v-chip danger">BLOCK_FRAUD</span></div>
+              </div>
             </div>
+          </div>
 
-            <div class="cp-timeline-step">
-              <span class="cp-step-node">+</span>
-              <span class="cp-step-tag">[step 03]</span>
-              <h3 class="cp-step-title">Green Go-Ahead or Instant Stop</h3>
-              <p class="cp-step-desc">
-                Verified merchants open your UPI PIN screen right away. Tampered QR stickers or fake links freeze immediately with a clear red warning.
+          <div class="v-flow-panel" id="flow-panel-block">
+            <div class="v-flow-text">
+              <span class="v-code-label">STEP 03 · PRE-PIN INTERCEPTION</span>
+              <h3 class="v-flow-title">Green go-ahead or immediate red freeze.</h3>
+              <p class="v-flow-desc">
+                Verified merchants flow directly to your UPI PIN prompt with zero friction. Fake QR overlays and phishing links are stopped before money can ever leave your account.
               </p>
+              <div class="v-flow-actions">
+                <button type="button" class="v-btn-primary" onclick="window.proPayApp.loadPreset('smishing'); window.proPayApp.scrollTo('section-simulator');">Test Phishing Link ↗</button>
+                <button type="button" class="v-btn-outline" onclick="window.proPayApp.scrollTo('section-feed')">View Recent Activity</button>
+              </div>
             </div>
-
-            <div class="cp-timeline-step">
-              <span class="cp-step-node">+</span>
-              <span class="cp-step-tag">[step 04]</span>
-              <h3 class="cp-step-title">Clear Warning on Your Screen</h3>
-              <p class="cp-step-desc">
-                No confusing jargon—ProPay explains in one plain sentence who tried to intercept your money so you never approve a scam by accident.
-              </p>
+            <div class="v-flow-preview">
+              <div class="v-preview-box">
+                <div class="v-preview-header"><span>Device Edge Verdict</span><span class="v-mono">PRE-PIN</span></div>
+                <div class="v-verdict-row">
+                  <span class="v-chip success">ALLOW</span>
+                  <span>Verified store → Opens UPI PIN normally</span>
+                </div>
+                <div class="v-verdict-row">
+                  <span class="v-chip danger">FREEZE</span>
+                  <span>Sticker swap → Blocks &amp; explains mismatch</span>
+                </div>
+                <div class="v-verdict-row">
+                  <span class="v-chip info">ASYNC AI</span>
+                  <span>Background worker drafts human summary</span>
+                </div>
+              </div>
             </div>
+          </div>
 
-            <div class="cp-timeline-step">
-              <span class="cp-step-node">+</span>
-              <span class="cp-step-tag">[step 05]</span>
-              <h3 class="cp-step-title">Locked Receipt &amp; Email Alert</h3>
-              <p class="cp-step-desc">
-                You get an instant email security alert and a locked safety receipt confirming that ₹0 left your bank account.
+          <div class="v-flow-panel" id="flow-panel-proof">
+            <div class="v-flow-text">
+              <span class="v-code-label">STEP 04 · ALERT &amp; RECEIPT</span>
+              <h3 class="v-flow-title">Locked receipt and instant email notification.</h3>
+              <p class="v-flow-desc">
+                Every security event is sealed into a SHA-256 hash-chained audit ledger and delivered via SMTP TLS so you always have verifiable confirmation that ₹0.00 was debited.
               </p>
+              <div class="v-flow-actions">
+                <button type="button" class="v-btn-primary" onclick="window.proPayApp.openModal('modal-email-alert')">Preview Alert Email ↗</button>
+                <button type="button" class="v-btn-outline" onclick="window.proPayApp.openModal('modal-smtp-config')">Configure SMTP</button>
+              </div>
+            </div>
+            <div class="v-flow-preview">
+              <div class="v-preview-box">
+                <div class="v-preview-header"><span>Audit Ledger Record</span><span class="v-mono">SHA-256</span></div>
+                <div class="v-kv"><span>Funds Debited</span><span class="v-chip success">₹0.00</span></div>
+                <div class="v-kv"><span>Ledger Chain</span><code>prev_hash → record_hash</code></div>
+                <div class="v-kv"><span>Email Relay</span><code>STARTTLS · Port 587</code></div>
+                <div class="v-kv"><span>Status</span><span class="v-chip success">DISPATCHED</span></div>
+              </div>
             </div>
           </div>
         </div>
@@ -560,51 +495,41 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 8: SHIELD ARCHITECTURAL CTA (Screenshot 8)
+         5. 3-COLUMN METRICS STRIP
          ==================================================================== -->
-    <section class="cp-shield-cta">
-      <div class="grid-container">
-        <h2 class="cp-shield-heading">
-          Keep paying.<br/>
-          We'll handle the verification.
-        </h2>
-
-        <div class="cp-shield-graphic-wrap" aria-hidden="true">
-          <div class="cp-shield-aura"></div>
-          <svg class="cp-shield-svg" viewBox="0 0 220 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M22 24H198V118C198 174 156 208 110 222C64 208 22 174 22 118V24Z" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.5"/>
-            <line x1="80" y1="24" x2="80" y2="210" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2"/>
-            <line x1="140" y1="24" x2="140" y2="210" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2"/>
-            <line x1="22" y1="86" x2="198" y2="86" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2"/>
-            <line x1="26" y1="148" x2="194" y2="148" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2"/>
-            <path d="M140 24H198V86" stroke="currentColor" stroke-width="3.5"/>
-            <circle cx="110" cy="117" r="24" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.2" fill="currentColor" fill-opacity="0.05"/>
-            <polygon points="110,103 122,110 122,124 110,131 98,124 98,110" fill="currentColor"/>
-          </svg>
+    <section class="v-section" id="section-metrics">
+      <div class="v-frame">
+        <div class="v-stats-grid">
+          <div class="v-stat-cell">
+            <div class="v-stat-value">&lt; 1ms</div>
+            <div class="v-stat-label">Inline name verification speed</div>
+          </div>
+          <div class="v-stat-cell">
+            <div class="v-stat-value">100%</div>
+            <div class="v-stat-label">Pre-PIN scam interception rate</div>
+          </div>
+          <div class="v-stat-cell">
+            <div class="v-stat-value">₹0.00</div>
+            <div class="v-stat-label">Debited on blocked transfers</div>
+          </div>
         </div>
-
-        <p class="cp-shield-caption">
-          Checkout shouldn't mean gambling on counter stickers. We verify every payment intent with deterministic rules — not guesswork.
-        </p>
-
-        <button type="button" class="btn-cobalt-solid" onclick="window.proPayApp.scrollTo('section-simulator')">
-          <span>Run Live Simulator</span>
-          <span class="cta-arrow">↗</span>
-        </button>
       </div>
     </section>
 
     <!-- ====================================================================
-         SECTION 9: LIVE PROTECTION FEED
+         6. LIVE ACTIVITY STREAM (Vercel Logs / Deployments Style)
          ==================================================================== -->
-    <section class="feed-section" id="section-feed">
-      <div class="grid-container">
-        <div class="feed-header-row">
+    <section class="v-section" id="section-feed">
+      <div class="v-frame">
+        <div class="v-feed-bar">
           <div>
-            <span class="pill-badge-indigo">[03 · LIVE ACTIVITY]</span>
-            <h2 class="feed-title">Recent Payment Checks</h2>
+            <span class="v-code-label">LIVE ACTIVITY</span>
+            <h2 class="v-h2 v-h2-sm">Recent payment checks</h2>
           </div>
-          <div class="chip-tag green">● PROTECTION ACTIVE</div>
+          <div class="v-status-badge">
+            <span class="v-live-dot"></span>
+            <span>Protection Active</span>
+          </div>
         </div>
 
         <div class="table-responsive-wrapper">
@@ -629,58 +554,55 @@
     </section>
 
     <!-- ====================================================================
-         SECTION 10: INTERACTIVE ALERT DISPATCH & SMTP TEST SPLIT (Screenshot 9)
+         7. SPLIT ALERT DELIVERY TESTER
          ==================================================================== -->
-    <section class="cp-alert-split-section" id="section-alerts">
-      <div class="grid-container">
-        <div class="cp-alert-split-grid">
-          <div>
-            <h2 class="cp-alert-left-title">
-              Let's Test Your<br/>
-              Alert Delivery
-            </h2>
-            <p class="cp-disconnect-desc" style="margin-bottom:22px;">
-              Trigger an authentic fraud block or safe receipt email right from ProPay's telemetry dispatcher, or configure your own Gmail App Password relay.
+    <section class="v-section" id="section-alerts">
+      <div class="v-frame">
+        <div class="v-alert-split">
+          <div class="v-alert-copy">
+            <span class="v-code-label">EMAIL ALERTS</span>
+            <h2 class="v-h2">Test your alert delivery.</h2>
+            <p class="v-sub">
+              Send a realistic fraud block or verified receipt email directly from ProPay’s SMTP dispatcher, or connect your own Gmail App Password.
             </p>
-            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
-              <button type="button" class="btn-cobalt-outline" onclick="window.proPayApp.openModal('modal-email-alert')">
-                <span>Preview Email Envelope</span>
-                <span class="cta-arrow">↗</span>
+            <div class="v-alert-links">
+              <button type="button" class="v-btn-outline" onclick="window.proPayApp.openModal('modal-email-alert')">
+                Preview Email Envelope
               </button>
-              <button type="button" class="btn-cobalt-outline" onclick="window.proPayApp.openModal('modal-smtp-config')">
-                <span>Configure SMTP</span>
-                <span class="cta-arrow">↗</span>
+              <button type="button" class="v-btn-outline" onclick="window.proPayApp.openModal('modal-smtp-config')">
+                Configure SMTP
               </button>
             </div>
-            <div class="cp-step-tag" id="smtp-live-status-badge" style="cursor:pointer;" onclick="window.proPayApp.openModal('modal-smtp-config')">
+            <button type="button" class="v-smtp-pill" id="smtp-live-status-badge" onclick="window.proPayApp.openModal('modal-smtp-config')">
+              <span class="v-live-dot"></span>
               <span id="smtp-badge-text">SMTP: INSTANT RELAY (ACTIVE)</span>
-            </div>
+            </button>
           </div>
 
-          <div class="cp-alert-form-box">
-            <h3 class="cp-alert-form-heading">Send a live test scan &amp; receive the security dossier.</h3>
+          <div class="v-alert-card">
+            <h3 class="v-alert-card-title">Send a live test scan</h3>
+            <p class="v-alert-card-sub">Receive the formatted security alert dossier right in your inbox.</p>
             <form id="quick-dispatch-form" onsubmit="event.preventDefault(); window.proPayApp.dispatchFromBottomForm();">
-              <div class="cp-form-grid-2">
-                <div class="cp-form-field">
-                  <label class="cp-form-label" for="quick-alert-email">Recipient Email*</label>
-                  <input type="email" class="cp-form-input" id="quick-alert-email" value="sveeresh004@gmail.com" placeholder="you@domain.com" required />
+              <div class="v-form-grid">
+                <div class="v-field">
+                  <label for="quick-alert-email">Recipient Email</label>
+                  <input type="email" class="v-input" id="quick-alert-email" value="sveeresh004@gmail.com" placeholder="you@domain.com" required />
                 </div>
-                <div class="cp-form-field">
-                  <label class="cp-form-label" for="quick-alert-preset">Threat Profile*</label>
-                  <select class="cp-form-input" id="quick-alert-preset">
+                <div class="v-field">
+                  <label for="quick-alert-preset">Threat Profile</label>
+                  <select class="v-input" id="quick-alert-preset">
                     <option value="quishing" selected>Fake QR Sticker Swap (Quishing)</option>
                     <option value="smishing">Suspicious KYC SMS Link (Smishing)</option>
                     <option value="clean">Verified Local Store Receipt (Clean)</option>
                   </select>
                 </div>
               </div>
-              <div class="cp-form-field" style="margin-bottom:18px;">
-                <label class="cp-form-label" for="quick-alert-note">Custom Payee or Notes (Optional)</label>
-                <input type="text" class="cp-form-input" id="quick-alert-note" placeholder="e.g. upi://pay?pa=merchant@axisbank&pn=Coffee%20Shop&am=150" />
+              <div class="v-field v-field-mt">
+                <label for="quick-alert-note">Custom Payee or Notes (Optional)</label>
+                <input type="text" class="v-input" id="quick-alert-note" placeholder="e.g. upi://pay?pa=merchant@axisbank&pn=Coffee%20Shop&am=150" />
               </div>
-              <button type="submit" class="btn-cobalt-solid">
-                <span>Run &amp; Dispatch Alert</span>
-                <span class="cta-arrow">↗</span>
+              <button type="submit" class="v-btn-primary v-btn-lg v-btn-full">
+                Run &amp; Dispatch Alert ↗
               </button>
             </form>
           </div>
@@ -688,63 +610,96 @@
       </div>
     </section>
 
+    <!-- ====================================================================
+         8. CLOSING CTA STRIP
+         ==================================================================== -->
+    <section class="v-section v-cta-strip">
+      <div class="v-frame v-cta-inner">
+        <span class="v-cross v-cross-tl" aria-hidden="true">+</span>
+        <span class="v-cross v-cross-tr" aria-hidden="true">+</span>
+        <div>
+          <h2 class="v-h2 v-h2-sm">Start protecting every scan.</h2>
+          <p class="v-sub">Verify payee identity, block sticker swaps, and keep tamper-proof receipts — all before you enter your PIN.</p>
+        </div>
+        <div class="v-cta-btns">
+          <button type="button" class="v-btn-primary v-btn-lg" onclick="window.proPayApp.scrollTo('section-simulator')">Try Live Simulator</button>
+          <button type="button" class="v-btn-outline v-btn-lg" onclick="window.proPayApp.openModal('modal-hld')">Read Architecture</button>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ====================================================================
-       MONOCHROME FOOTER
+       AUTHENTIC VERCEL 4-COLUMN FOOTER
        ==================================================================== -->
-  <footer class="cp-footer">
-    <div class="grid-container">
-      <div class="cp-footer-grid">
-        <div>
-          <div class="cp-footer-col-head">[ Explore: ]</div>
-          <div class="cp-footer-links">
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-hero')">Home / Overview</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-problem')">The Payment Disconnect</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-simulator')">Phone Simulator</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-defense')">How It Works</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-pipeline')">5-Step Pipeline</button>
-          </div>
-        </div>
-
-        <div>
-          <div class="cp-footer-col-head">[ Architecture: ]</div>
-          <div class="cp-footer-links">
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.openModal('modal-hld')">C4 Level 2 HLD</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.openModal('modal-ollama')">Strict Ollama Scope</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-metrics')">Detection Benchmarks</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.scrollTo('section-feed')">Recent Scans</button>
-          </div>
-        </div>
-
-        <div>
-          <div class="cp-footer-col-head">[ Alerts &amp; Setup: ]</div>
-          <div class="cp-footer-links">
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.openModal('modal-email-alert')">Email Alert Preview</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.openModal('modal-smtp-config')">SMTP Configuration</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.loadPreset('quishing'); window.proPayApp.scrollTo('section-simulator');">Test Quishing Block</button>
-            <button type="button" class="cp-footer-link" onclick="window.proPayApp.loadPreset('clean'); window.proPayApp.scrollTo('section-simulator');">Test Clean Checkout</button>
-          </div>
-        </div>
-
-        <div>
-          <div class="cp-footer-col-head">[ Dispatch a quick test receipt ]</div>
-          <p class="cp-footer-note">
-            Enter your email to preview and test ProPay's automated fraud notification workflow.
+  <footer class="v-footer">
+    <div class="v-footer-inner">
+      <div class="v-footer-grid">
+        <div class="v-footer-brand-col">
+          <button type="button" class="v-brand" onclick="window.proPayApp.resetView()" aria-label="ProPay Home">
+            <img src="images/propay-logo.svg?v=2" alt="ProPay" class="brand-logo-img" />
+            <span class="v-brand-name">ProPay</span>
+          </button>
+          <p class="v-footer-tagline">
+            Pre-PIN scam &amp; quishing protection for instant UPI payments.
           </p>
-          <form onsubmit="event.preventDefault(); window.proPayApp.sendFooterQuickEmail();">
-            <input type="email" class="cp-footer-input-line" id="footer-email-input" placeholder="Your email*" required />
-            <button type="submit" class="cp-btn-footer-white">
-              <span>Send Test Alert</span>
-              <span>↗</span>
-            </button>
+          <form class="v-footer-form" onsubmit="event.preventDefault(); window.proPayApp.sendFooterQuickEmail();">
+            <input type="email" class="v-input" id="footer-email-input" placeholder="Email for test alert" required />
+            <button type="submit" class="v-btn-primary">Send</button>
           </form>
+        </div>
+
+        <div>
+          <h4 class="v-footer-heading">Product</h4>
+          <ul class="v-footer-list">
+            <li><button type="button" onclick="window.proPayApp.scrollTo('section-hero')">Overview</button></li>
+            <li><button type="button" onclick="window.proPayApp.scrollTo('section-simulator')">Phone Simulator</button></li>
+            <li><button type="button" onclick="window.proPayApp.scrollTo('section-features')">Safety Checks</button></li>
+            <li><button type="button" onclick="window.proPayApp.scrollTo('section-defense')">How It Works</button></li>
+            <li><button type="button" onclick="window.proPayApp.scrollTo('section-feed')">Live Activity</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="v-footer-heading">Architecture</h4>
+          <ul class="v-footer-list">
+            <li><button type="button" onclick="window.proPayApp.openModal('modal-hld')">C4 Level 2 HLD</button></li>
+            <li><button type="button" onclick="window.proPayApp.openModal('modal-ollama')">Local Ollama Scope</button></li>
+            <li><button type="button" onclick="window.proPayApp.scrollTo('section-metrics')">Benchmarks</button></li>
+            <li><button type="button" onclick="window.proPayApp.scrollTo('section-alerts')">Alert Relay</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="v-footer-heading">Quick Demos</h4>
+          <ul class="v-footer-list">
+            <li><button type="button" onclick="window.proPayApp.loadPreset('clean'); window.proPayApp.scrollTo('section-simulator');">Safe Store Checkout</button></li>
+            <li><button type="button" onclick="window.proPayApp.loadPreset('quishing'); window.proPayApp.scrollTo('section-simulator');">Fake QR Sticker Block</button></li>
+            <li><button type="button" onclick="window.proPayApp.loadPreset('smishing'); window.proPayApp.scrollTo('section-simulator');">Phishing SMS Link</button></li>
+            <li><button type="button" onclick="window.proPayApp.openModal('modal-email-alert')">Email Alert Preview</button></li>
+            <li><button type="button" onclick="window.proPayApp.openModal('modal-smtp-config')">SMTP Configuration</button></li>
+          </ul>
         </div>
       </div>
 
-      <div class="cp-footer-bottom">
-        <span>© 2026 ProPay Security. Instant UPI &amp; QR Scam Protection.</span>
-        <span>Real-Time Name Match · Pre-PIN Freeze · Instant Email Alerts</span>
+      <div class="v-footer-bottom">
+        <div class="v-footer-meta">
+          <span>© 2026 ProPay Security</span>
+          <span class="v-footer-status">
+            <span class="v-live-dot"></span>
+            All checks operational
+          </span>
+        </div>
+
+        <div class="v-theme-seg" role="group" aria-label="Color theme">
+          <button type="button" class="v-theme-seg-btn" data-theme-btn="light" onclick="window.proPayApp.setTheme('light')" title="Light theme" aria-label="Light theme">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" class="v-theme-seg-btn" data-theme-btn="dark" onclick="window.proPayApp.setTheme('dark')" title="Dark theme" aria-label="Dark theme">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
       </div>
     </div>
   </footer>
@@ -797,7 +752,7 @@
         </div>
 
         <div class="dual-speed-note-box">
-          <strong style="color:var(--text-main);">THE DUAL-SPEED ARCHITECTURAL PRINCIPLE:</strong>
+          <strong>THE DUAL-SPEED ARCHITECTURAL PRINCIPLE:</strong>
           <p style="margin-top:4px;">
             Transactions are never held waiting for an LLM. Our inline fast-path clears legitimate payments in <strong>&lt; 30ms</strong> using deterministic heuristics and in-memory velocity rate limiters. The on-premise Ollama cluster is engaged <strong>strictly asynchronously</strong> for ambiguous anomalies, deceptive link inspection, and forensic case dossiers.
           </p>
@@ -874,13 +829,13 @@
   </div>
 
   <!-- ====================================================================
-       MODAL 4: GENERATED EMAIL ALERT VIEWER
+       MODAL 3: GENERATED EMAIL ALERT VIEWER
        ==================================================================== -->
   <div class="modal-backdrop" id="modal-email-alert">
     <div class="modal-dialog modal-wide">
       <div class="modal-header">
         <div>
-          <span class="pill-badge-indigo">AGENT 05 // OLLAMA EMAIL DISPATCHER</span>
+          <span class="pill-badge-indigo">OLLAMA EMAIL DISPATCHER</span>
           <h3 class="modal-title">Real-Time Contextual Email Alert Preview</h3>
         </div>
         <button type="button" class="modal-close-btn" onclick="window.proPayApp.closeModal('modal-email-alert')">✕</button>
@@ -901,8 +856,8 @@
         </div>
       </div>
 
-      <div class="modal-footer" style="display:flex; justify-content:space-between; align-items:center;">
-        <button type="button" class="btn-dodo-lime" onclick="window.proPayApp.sendCurrentModalEmail()">
+      <div class="modal-footer modal-footer-between">
+        <button type="button" class="v-btn-primary" onclick="window.proPayApp.sendCurrentModalEmail()">
           Dispatch via SMTP TLS Now ↗
         </button>
         <button type="button" class="btn-modal-close" onclick="window.proPayApp.closeModal('modal-email-alert')">Close Preview</button>
@@ -911,7 +866,7 @@
   </div>
 
   <!-- ====================================================================
-       MODAL 5: SMTP SERVER & LIVE ALERT CONFIGURATION
+       MODAL 4: SMTP SERVER & LIVE ALERT CONFIGURATION
        ==================================================================== -->
   <div class="modal-backdrop" id="modal-smtp-config">
     <div class="modal-dialog">
@@ -924,7 +879,7 @@
       </div>
 
       <div class="modal-body">
-        <p style="font-size:12.5px; color:var(--text-muted); margin-bottom:14px;">
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">
           Configure your outbound SMTP credentials so ProPay can deliver genuine transaction receipts and Quishing alerts directly to your inbox.
         </p>
 
@@ -972,19 +927,19 @@
           </div>
 
           <div class="smtp-tip-box" id="smtp-provider-tip" style="margin-top:4px;">
-            <strong>Gmail Instructions:</strong> Regular Google account passwords do not work on SMTP.<br/>
-            1. Visit <a href="https://myaccount.google.com/apppasswords" target="_blank">Google App Passwords</a>.<br/>
-            2. Generate a 16-character App Password (name it "ProPay").<br/>
+            <strong>Gmail Instructions:</strong> Regular Google account passwords do not work on SMTP.<br />
+            1. Visit <a href="https://myaccount.google.com/apppasswords" target="_blank">Google App Passwords</a>.<br />
+            2. Generate a 16-character App Password (name it "ProPay").<br />
             3. Paste the 16 characters here.
           </div>
         </form>
       </div>
 
-      <div class="modal-footer" style="display:flex; justify-content:space-between; align-items:center;">
+      <div class="modal-footer modal-footer-between">
         <button type="button" class="btn-modal-close" onclick="window.proPayApp.closeModal('modal-smtp-config')">Cancel</button>
-        <div style="display:flex; gap:10px;">
-          <button type="button" class="btn-outline" onclick="window.proPayApp.testSmtpFromModal()">Test Connection</button>
-          <button type="button" class="btn-dodo-lime" id="btn-save-smtp" onclick="window.proPayApp.saveSmtpSettings()">Save Settings</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="v-btn-outline" onclick="window.proPayApp.testSmtpFromModal()">Test Connection</button>
+          <button type="button" class="v-btn-primary" id="btn-save-smtp" onclick="window.proPayApp.saveSmtpSettings()">Save Settings</button>
         </div>
       </div>
     </div>
@@ -994,6 +949,6 @@
   <div class="toast-shelf" id="toast-shelf"></div>
 
   <!-- Script -->
-  <script src="js/app.js?v=19.0"></script>
+  <script src="js/app.js?v=20.0"></script>
 </body>
 </html>
