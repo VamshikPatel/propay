@@ -1,6 +1,6 @@
 /**
  * PROPAY Frontend Engine — Multi-Agent Orchestration & Email Alert Swarm
- * WeBank Modern Fintech Design System × shadcn/ui Theme Engine
+ * Vercel Light Monochrome Design Architecture
  * Juspay-Style Payment Aggregation Lifecycle Pipeline & Real-Time SMTP Delivery
  */
 
@@ -95,7 +95,7 @@ class ProPayApp {
     if (navLabel) navLabel.textContent = next === 'light' ? 'Dark' : 'Light';
     if (toggle) toggle.setAttribute('aria-checked', next === 'dark');
 
-    this.showToast(`Switched to ${next === 'dark' ? 'Dark Cyber' : 'Light WeBank'} Theme`);
+    this.showToast(`Switched to ${next === 'dark' ? 'Dark' : 'Light'} Monochrome Theme`);
   }
 
   bindEvents() {
